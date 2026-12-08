@@ -291,7 +291,12 @@
       background-position: right 13px center;
     }
     .field textarea { min-height: 76px; resize: vertical; }
-    .time-field { display: grid; grid-template-columns: 1fr; }
+    .time-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; min-width: 0; }
+    .custom-time-wrap { min-width: 0; margin-top: 9px; animation: rise-in .2s ease both; }
+    .custom-time-wrap[hidden] { display: none !important; }
+    .custom-time-wrap > label { margin-bottom: 6px; }
+    .custom-time-wrap input { width: 100%; min-width: 0; }
+    .time-hint { display: block; margin-top: 5px; color: #8e8176; font-size: 9px; line-height: 1.4; }
     .guest-control { display: grid; grid-template-columns: 42px minmax(0,1fr) 42px; align-items: stretch; }
     .guest-control button { border: 1px solid #dcd0c4; color: var(--brown); background: #f6f0e9; font-size: 19px; line-height: 1; transition: background .15s ease; }
     .guest-control button:hover { background: #e9ddd0; }
@@ -496,6 +501,7 @@
       }
       #booking-date,
       #booking-time,
+      #booking-time-custom,
       #booking-guests,
       #booking-name,
       #booking-phone {
@@ -507,20 +513,20 @@
         box-sizing: border-box !important;
       }
       #booking-date,
-      #booking-time {
+      #booking-time-custom {
         padding-left: 7px;
         padding-right: 7px;
         -webkit-appearance: none;
         appearance: none;
       }
       #booking-date::-webkit-date-and-time-value,
-      #booking-time::-webkit-date-and-time-value {
+      #booking-time-custom::-webkit-date-and-time-value {
         width: 100%;
         margin: 0;
         padding: 0;
         text-align: left;
       }
-      #booking-time::-webkit-calendar-picker-indicator,
+      #booking-time-custom::-webkit-calendar-picker-indicator,
       #booking-date::-webkit-calendar-picker-indicator {
         margin: 0;
         padding: 0;
@@ -690,7 +696,42 @@
                 </div>
                 <div class="field">
                   <label for="booking-time">Желаемое время *</label>
-                  <div class="time-field"><input id="booking-time" type="time" min="12:00" max="23:30" step="1800" data-required required></div>
+                  <div class="time-field">
+                    <select id="booking-time" data-required required>
+                      <option value="">Выберите время</option>
+                    <option value="12:00">12:00</option>
+                    <option value="12:30">12:30</option>
+                    <option value="13:00">13:00</option>
+                    <option value="13:30">13:30</option>
+                    <option value="14:00">14:00</option>
+                    <option value="14:30">14:30</option>
+                    <option value="15:00">15:00</option>
+                    <option value="15:30">15:30</option>
+                    <option value="16:00">16:00</option>
+                    <option value="16:30">16:30</option>
+                    <option value="17:00">17:00</option>
+                    <option value="17:30">17:30</option>
+                    <option value="18:00">18:00</option>
+                    <option value="18:30">18:30</option>
+                    <option value="19:00">19:00</option>
+                    <option value="19:30">19:30</option>
+                    <option value="20:00">20:00</option>
+                    <option value="20:30">20:30</option>
+                    <option value="21:00">21:00</option>
+                    <option value="21:30">21:30</option>
+                    <option value="22:00">22:00</option>
+                    <option value="22:30">22:30</option>
+                    <option value="23:00">23:00</option>
+                    <option value="23:30">23:30</option>
+                    <option value="00:00">00:00</option>
+                      <option value="custom">Предложить своё время</option>
+                    </select>
+                    <div class="custom-time-wrap" id="custom-time-wrap" hidden>
+                      <label for="booking-time-custom">Ваш вариант времени</label>
+                      <input id="booking-time-custom" type="time" step="60" aria-describedby="custom-time-hint">
+                      <small class="time-hint" id="custom-time-hint">Можно указать своё время в промежутке с 12:00 до 00:00.</small>
+                    </div>
+                  </div>
                 </div>
                 <div class="field">
                   <label for="booking-guests">Количество гостей *</label>
@@ -762,6 +803,8 @@
       const success = document.getElementById('success-message');
       const dateInput = document.getElementById('booking-date');
       const timeInput = document.getElementById('booking-time');
+      const customTimeWrap = document.getElementById('custom-time-wrap');
+      const customTimeInput = document.getElementById('booking-time-custom');
       const guestsInput = document.getElementById('booking-guests');
       const phoneInput = document.getElementById('booking-phone');
       const summary = document.getElementById('booking-summary');
@@ -788,6 +831,24 @@
       const today = new Date();
       const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       dateInput.min = localDate;
+
+      function chosenTime() {
+        return timeInput.value === 'custom' ? customTimeInput.value : timeInput.value;
+      }
+      function isValidOpeningTime(value) {
+        if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return false;
+        return value === '00:00' || (value >= '12:00' && value <= '23:59');
+      }
+      timeInput.addEventListener('change', () => {
+        const customSelected = timeInput.value === 'custom';
+        customTimeWrap.hidden = !customSelected;
+        customTimeInput.required = customSelected;
+        if (!customSelected) customTimeInput.value = '';
+        updateProgress();
+        updateDynamicDetails();
+      });
+      customTimeInput.addEventListener('input', () => { updateProgress(); updateDynamicDetails(); });
+      customTimeInput.addEventListener('change', () => { updateProgress(); updateDynamicDetails(); });
 
       document.querySelectorAll('[data-guests-step]').forEach(button => {
         button.addEventListener('click', () => {
@@ -816,7 +877,12 @@
       requiredFields.forEach(field => field.addEventListener('change', () => { updateProgress(); updateDynamicDetails(); }));
 
       function updateProgress() {
-        const done = requiredFields.filter(field => field.value.trim() !== '').length;
+        const done = requiredFields.filter(field => {
+          if (field === timeInput) {
+            return timeInput.value === 'custom' ? isValidOpeningTime(customTimeInput.value) : timeInput.value !== '';
+          }
+          return field.value.trim() !== '';
+        }).length;
         const percent = Math.round(done / requiredFields.length * 100);
         progressBar.style.width = percent + '%';
         progressValue.textContent = percent + '% заполнено';
@@ -824,7 +890,7 @@
       }
       function updateDynamicDetails() {
         const date = dateInput.value;
-        const time = timeInput.value;
+        const time = chosenTime();
         const guests = guestsInput.value;
         const pieces = [];
         if (date) pieces.push(new Date(date + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }));
@@ -848,13 +914,19 @@
         event.preventDefault();
         const type = document.getElementById('booking-type').value;
         const date = dateInput.value;
-        const time = timeInput.value;
+        const time = chosenTime();
         const count = Number(guestsInput.value);
         const name = document.getElementById('booking-name').value.trim();
         const phone = phoneInput.value.trim();
         if (!type || !date || !time || !name || !phone || !guestsInput.value) {
           success.textContent = 'Пожалуйста, заполните все обязательные поля.';
           success.classList.add('show');
+          return;
+        }
+        if (!isValidOpeningTime(time)) {
+          success.textContent = 'Укажите время в пределах работы ресторана: с 12:00 до 00:00. Можно выбрать готовый вариант или предложить своё время.';
+          success.classList.add('show');
+          customTimeInput.focus();
           return;
         }
         if (!Number.isInteger(count) || count < 1 || count > 200) {
