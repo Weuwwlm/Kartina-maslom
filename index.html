@@ -1,950 +1,589 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#211A19">
-  <meta name="description" content="Заявка на бронирование столика в Terrassa Restobar, Энгельс.">
-  <title>Бронирование — Terrassa Restobar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --espresso: #332b25;
-      --cocoa: #403832;
-      --brown: #50443b;
-      --brown-2: #69584d;
-      --copper: #a98768;
-      --copper-pale: #d0b394;
-      --cream: #f1ede8;
-      --paper: #fbf9f5;
-      --ink: #352e28;
-      --muted: #786f67;
-      --line: #ddd5cd;
-      --white: #fff;
-      --shadow: 0 22px 60px rgba(42, 33, 27, .12);
-      --serif: "PT Serif", Georgia, "Times New Roman", serif;
-      --sans: "PT Sans", Arial, Helvetica, sans-serif;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f2e8">
+<title>Заявка на банкет — Кухмистерская Альфреда фон Вакано</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Roboto+Slab:wght@300;400;500&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2e8;
+  --paper-2:#eee8dc;
+  --white:#fffefa;
+  --ink:#282522;
+  --muted:#777168;
+  --line:#d8d0c3;
+  --red:#9f2631;
+  --red-dark:#7d1d27;
+  --gold:#a18a69;
+  --green:#51734b;
+  --shadow:0 12px 35px rgba(48,39,29,.08);
+  --serif:Didot,'Bodoni MT','Times New Roman',serif;
+  --sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.site-header{position:sticky;top:0;z-index:30;background:rgba(250,248,241,.97);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1280px;margin:auto;min-height:66px;padding:0 36px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.menu-trigger{justify-self:start;display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--red);font-family:var(--sans);font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:12px 0}
+.menu-trigger .bars{width:26px;height:18px;display:flex;flex-direction:column;justify-content:space-between}
+.menu-trigger i{display:block;width:26px;height:1px;background:var(--red)}
+.header-phone{font-family:var(--serif);font-size:18px;letter-spacing:.02em;white-space:nowrap}
+.header-place{justify-self:end;text-align:right;font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.header-place strong{display:block;color:var(--ink);font-weight:600}
+.menu-panel{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(250,248,241,.99);border-bottom:1px solid var(--line);padding:26px 36px 30px;box-shadow:0 15px 25px rgba(39,31,24,.08)}
+.menu-panel.open{display:block}
+.menu-panel-inner{max-width:1208px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.menu-panel a{font-size:22px;padding:7px 0;border-bottom:1px solid var(--line)}
+.menu-panel a:hover{color:var(--red)}
+main{overflow:hidden}
+.hero{max-width:1280px;margin:auto;padding:43px 36px 0}
+.breadcrumbs{font-family:var(--sans);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#8a8278;margin-bottom:24px}
+.breadcrumbs span{color:var(--red);padding:0 9px}
+.hero-head{text-align:center;max-width:900px;margin:0 auto 29px}
+.hero-head .seal{width:80px;height:80px;object-fit:contain;display:block;margin:0 auto 19px;opacity:.76}
+.kicker{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:13px}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(46px,6.8vw,82px);line-height:.98;letter-spacing:-.035em;margin:0 auto 16px}
+.hero-head p{font-size:18px;line-height:1.55;color:#5e5850;max-width:700px;margin:0 auto}
+.hero-links{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:22px;font-family:var(--sans);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.arrow-link{color:var(--red);display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid rgba(159,38,49,.35);padding:5px 0}
+.arrow-link b{font-size:23px;font-weight:400;line-height:.5;transition:transform .2s}
+.arrow-link:hover b{transform:translateX(5px)}
+.hero-image-wrap{position:relative;margin:0 auto;max-width:1208px}
+.hero-image{width:100%;height:clamp(250px,42vw,480px);display:block;object-fit:cover;object-position:center 55%;filter:saturate(.88);}
+.image-label{position:absolute;bottom:0;left:0;background:rgba(250,248,241,.94);padding:13px 20px;font-family:var(--sans);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#625b50}
+.image-label strong{color:var(--red);font-weight:700;margin-right:10px}
+.intro{max-width:1208px;margin:0 auto;padding:29px 36px 36px;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;border-bottom:1px solid var(--line)}
+.intro p{font-size:17px;line-height:1.65;color:#555048;margin:0;max-width:670px}
+.intro-facts{display:flex;justify-content:flex-end;gap:24px;flex-wrap:wrap;font-family:var(--sans);font-size:9px;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:#6b6258}
+.intro-facts span{display:flex;align-items:center;gap:8px}
+.intro-facts span:before{content:'✦';color:var(--red);font-size:12px}
+.booking{max-width:1280px;margin:auto;padding:66px 36px 76px}
+.booking-heading{text-align:center;margin:0 auto 34px;max-width:760px}
+.booking-heading .kicker{margin-bottom:10px}
+h2{font-size:clamp(40px,5.6vw,66px);line-height:1.02;letter-spacing:-.03em;margin:0 auto 13px}
+.booking-heading p{font-size:15px;line-height:1.65;color:#6d665c;margin:0}
+.booking-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(265px,.72fr);gap:30px;align-items:start}
+.form-card{background:var(--white);border:1px solid #d5ccbd;box-shadow:var(--shadow);}
+.form-banner{min-height:54px;background:var(--red);color:#fff8ef;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.04em}
+.form-banner small{font-size:9px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,248,239,.8)}
+.form-content{padding:27px 28px 30px}
+.form-intro{font-size:14px;color:#726b62;margin:0 0 23px;line-height:1.6}
+.form-section{margin:22px 0 13px;display:flex;align-items:center;gap:13px;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.form-section:after{content:'';height:1px;background:#e4ddd2;flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 16px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;font-family:var(--sans);font-size:11px;font-weight:600;color:#554e45;margin-bottom:7px}
+.req{color:var(--red)}
+input,select,textarea{width:100%;min-width:0;min-height:46px;padding:11px 13px;border:1px solid #d3ccbf;border-radius:2px;background:#fffefa;color:#2d2925;outline:none;font-family:var(--sans);font-size:13px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(159,38,49,.09)}
+input::placeholder,textarea::placeholder{color:#a39b90}
+select{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%239f2631' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+textarea{min-height:90px;resize:vertical}
+.event-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.event-type{position:relative;min-width:0}
+.event-type input{position:absolute;opacity:0;inset:0;min-height:0;cursor:pointer}
+.event-type label{height:100%;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 7px;border:1px solid #d8d0c3;background:#fffefa;color:#625a50;font-size:10px;line-height:1.3;cursor:pointer;margin:0}
+.event-type input:checked+label{border-color:var(--red);background:#f7eeee;color:var(--red)}
+.choice-row{display:flex;flex-wrap:wrap;gap:8px}
+.choice{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #ddd5c9;background:#fffefa;color:#5e574e;font-family:var(--sans);font-size:11px}
+.choice input{width:14px;height:14px;min-height:0;accent-color:var(--red);padding:0}
+.form-note{font-size:10px;color:#8a8278;line-height:1.5;margin:7px 0 0}
+.form-bottom{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.form-bottom p{max-width:400px;margin:0;color:#7a7268;font-size:11px;line-height:1.55}
+.submit{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:48px;padding:12px 21px;border:1px solid var(--red);background:var(--red);color:white;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;transition:background .2s,border .2s}
+.submit:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.submit span{font-size:20px;font-weight:400;line-height:.7}
+.consent{font-family:var(--sans);font-size:9px;color:#999185;line-height:1.5;margin:12px 0 0}
+.success{display:none;margin-top:15px;padding:13px 15px;border:1px solid #aeb99e;background:#f1f3eb;color:#45543b;font-family:var(--sans);font-size:12px;line-height:1.5}
+.success.show{display:block}
+.side-column{display:flex;flex-direction:column;gap:16px}
+.side-photo{height:246px;overflow:hidden}
+.side-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88)}
+.side-caption{padding:18px 20px;background:#ebe4d7;border-left:3px solid var(--red)}
+.side-caption .small{font-family:var(--sans);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:7px}
+.side-caption h3{font-size:30px;line-height:1.05;margin:0 0 8px}
+.side-caption p{font-size:13px;line-height:1.55;color:#635c52;margin:0}
+.side-list{padding:18px 20px;border:1px solid var(--line);background:rgba(255,254,250,.55)}
+.side-list h3{font-size:25px;margin:0 0 8px}
+.side-list ul{margin:0;padding:0;list-style:none}
+.side-list li{font-family:var(--sans);font-size:11px;color:#655e55;padding:8px 0;border-top:1px solid #e4ddd2}
+.side-list li:before{content:'→';color:var(--red);margin-right:9px}
+.bottom-call{max-width:1208px;margin:0 auto;padding:22px 36px 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:24px}
+.bottom-call p{font-size:14px;color:#635c52;margin:0}
+.bottom-call a{font-family:var(--sans);font-size:11px;color:var(--red);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(159,38,49,.4);padding:5px 0}
+.footer{background:#eae3d7;border-top:1px solid #d7cebf}
+.footer-inner{max-width:1208px;margin:auto;padding:23px 36px;display:grid;grid-template-columns:75px 1fr auto;align-items:center;gap:22px}
+.footer-logo{width:68px;height:68px;object-fit:contain;opacity:.67}
+.footer-copy{font-size:13px;color:#665e54;line-height:1.55}
+.footer-copy strong{display:block;color:#2c2823;font-weight:400;font-size:17px}
+.footer-contacts{font-family:var(--sans);font-size:10px;line-height:1.8;text-align:right;color:#5f574e}
+.footer-contacts a{display:block;color:var(--red)}
+.mobile-bar{display:none}
+@media(max-width:850px){
+ .header-inner{padding:0 20px}.header-place{font-size:9px}
+ .booking-layout{grid-template-columns:minmax(0,1fr) 260px;gap:18px}
+ .form-content{padding:23px 20px}.side-photo{height:210px}
+ .event-types{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ html{scroll-padding-top:66px}
+ .header-inner{min-height:62px;padding:0 15px;grid-template-columns:1fr auto 1fr}
+ .menu-trigger{gap:0}.menu-trigger .menu-word{display:none}.menu-trigger .bars{width:24px;height:17px}
+ .header-phone{font-size:15px}
+ .header-place{font-size:8px;letter-spacing:.08em}
+ .menu-panel{padding:16px 18px 20px}
+ .menu-panel-inner{grid-template-columns:1fr 1fr;gap:8px 18px}
+ .menu-panel a{font-size:17px}
+ .hero{padding:25px 15px 0}
+ .breadcrumbs{font-size:8px;margin-bottom:19px}
+ .hero-head{margin-bottom:22px}
+ .hero-head .seal{width:62px;height:62px;margin-bottom:13px}
+ .kicker{font-size:8px;letter-spacing:.16em;margin-bottom:9px}
+ h1{font-size:clamp(40px,11vw,57px);line-height:1.01;margin-bottom:10px}
+ .hero-head p{font-size:15px;line-height:1.5;padding:0 7px}
+ .hero-links{gap:18px;font-size:8px;margin-top:16px}
+ .hero-image{height:255px;object-position:center center}
+ .image-label{padding:9px 12px;font-size:8px}
+ .intro{padding:20px 16px 23px;display:block}
+ .intro p{font-size:15px;line-height:1.55}
+ .intro-facts{justify-content:flex-start;gap:10px 16px;margin-top:16px;font-size:8px}
+ .booking{padding:43px 12px 45px}
+ .booking-heading{margin-bottom:23px}
+ h2{font-size:clamp(36px,10vw,48px);line-height:1.05}
+ .booking-heading p{font-size:13px}
+ .booking-layout{grid-template-columns:1fr;gap:14px}
+ .form-banner{min-height:47px;padding:12px 14px;font-size:10px}
+ .form-banner small{font-size:8px}
+ .form-content{padding:19px 13px 20px}
+ .form-intro{font-size:12px;margin-bottom:17px}
+ .form-section{font-size:9px;letter-spacing:.12em;margin:18px 0 11px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}
+ .field{min-width:0}.field.full{grid-column:1/-1}
+ label{font-size:10px;margin-bottom:5px}
+ input,select,textarea{font-size:12px;min-height:43px;padding:9px 9px}
+ .event-types{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .event-type label{min-height:42px;font-size:9px;padding:7px 5px}
+ .choice-row{gap:6px}.choice{font-size:10px;padding:7px 8px}
+ .form-note{font-size:9px}
+ .form-bottom{display:block;margin-top:19px;padding-top:15px}
+ .form-bottom p{font-size:10px;margin-bottom:12px}
+ .submit{width:100%;min-height:46px}
+ .consent{font-size:8px}
+ .side-column{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .side-photo{height:160px;grid-column:1/-1}
+ .side-caption{padding:14px 12px}.side-caption h3{font-size:24px}.side-caption p{font-size:11px}
+ .side-list{padding:14px 12px}.side-list h3{font-size:21px}.side-list li{font-size:9px;padding:6px 0}
+ .bottom-call{padding:18px 16px 25px;display:block}
+ .bottom-call p{font-size:12px;margin-bottom:10px}
+ .footer-inner{padding:17px 15px 22px;grid-template-columns:55px 1fr;gap:12px}
+ .footer-logo{width:52px;height:52px}
+ .footer-copy{font-size:10px}.footer-copy strong{font-size:14px}
+ .footer-contacts{grid-column:1/-1;text-align:left;border-top:1px solid #d8cfc0;padding-top:10px;display:flex;gap:8px 18px;flex-wrap:wrap;font-size:9px}
+ .mobile-bar{display:flex;position:fixed;z-index:40;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(250,248,241,.97);border-top:1px solid var(--line);gap:8px}
+ .mobile-bar a{flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid var(--red);color:var(--red);font-family:var(--sans);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+ .mobile-bar a.primary{background:var(--red);color:white}
+ body{padding-bottom:60px}
+}
+@media(max-width:370px){.header-place{display:none}.header-inner{grid-template-columns:1fr auto 1fr}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.side-column{grid-template-columns:1fr}.side-photo{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      color: var(--ink);
-      background: var(--cream);
-      font-family: var(--sans);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; }
-    button { cursor: pointer; }
 
-    /* Header uses the restaurant-provided logo asset. */
-    .site-header {
-      position: fixed;
-      z-index: 50;
-      inset: 0 0 auto;
-      color: #fff;
-      background: linear-gradient(180deg, rgba(48, 39, 33, .88), rgba(48, 39, 33, .76));
-      border-bottom: 1px solid rgba(255,255,255,.16);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 5px 22px rgba(22, 16, 12, .10);
-    }
-    .header-inner {
-      width: min(1180px, calc(100% - 64px));
-      min-height: 88px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand { display: inline-flex; align-items: center; min-width: 0; }
-    .brand-logo {
-      display: block;
-      width: 174px;
-      height: 66px;
-      max-width: min(174px, 42vw);
-      object-fit: contain;
-      object-position: left center;
-    }
-    .header-right { display: flex; align-items: center; gap: 28px; }
-    .header-address { color: rgba(255,255,255,.76); font-size: 11px; line-height: 1.45; text-align: right; }
-    .header-phone { color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; transition: color .2s ease; }
-    .header-phone:hover { color: var(--copper-pale); }
-    .menu-toggle {
-      display: none;
-      width: 43px;
-      height: 42px;
-      border: 1px solid rgba(255,255,255,.48);
-      border-radius: 2px;
-      color: #fff;
-      background: rgba(255,255,255,.05);
-    }
-    .menu-toggle span { display: block; width: 18px; height: 1.5px; margin: 5px auto; background: currentColor; transition: transform .22s ease, opacity .22s ease; }
-    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(6.5px) rotate(45deg); }
-    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-6.5px) rotate(-45deg); }
-    .mobile-nav {
-      display: none;
-      position: absolute;
-      top: 100%; left: 0; right: 0;
-      padding: 14px 22px 18px;
-      background: rgba(41,26,20,.98);
-      border-top: 1px solid rgba(255,255,255,.12);
-      box-shadow: 0 18px 30px rgba(0,0,0,.22);
-    }
-    .mobile-nav.open { display: block; animation: nav-in .18s ease both; }
-    .mobile-nav a { display: block; padding: 12px 0; color: #fff; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
-    @keyframes nav-in { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: translateY(0); } }
+/* Brand alignment pass: compact subheader, Monesta / Ristretto / Ubuntu type system, warm paper and burgundy palette. */
+:root{
+  --paper:#faf8f5;
+  --paper-2:#f2eee9;
+  --white:#fff;
+  --ink:#2f2a28;
+  --muted:#756862;
+  --line:#ded7d1;
+  --red:#8a0a28;
+  --red-dark:#6f071f;
+  --gold:#ab4d44;
+  --shadow:0 10px 28px rgba(49,37,33,.055);
+  --heading:'Monesta','Bodoni Moda','Times New Roman',serif;
+  --display:'Ristretto Slab Pro','Roboto Slab',Georgia,serif;
+  --body:'Ubuntu',Arial,sans-serif;
+  --subheader-bg:url('https://domvakano.ru/local/templates/domvakano/assets/img/subheader/bg.jpg');
+}
+html{scroll-padding-top:72px}
+body{background:var(--paper);color:#33302e;font-family:var(--body);font-weight:300;line-height:1.62}
+@font-face{font-family:'Monesta';src:local('Monesta Light'),local('Monesta');font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:'Ristretto Slab Pro';src:local('Ristretto Slab Pro Light'),local('Ristretto Slab Pro');font-style:normal;font-weight:300;font-display:swap}
+.site-header{background:rgba(250,248,245,.97);border-bottom:1px solid #e4ded8}
+.header-phone{font-family:var(--display);font-size:19px;color:#3b3431;letter-spacing:.025em}
+.header-place{font-family:var(--body);font-weight:300;color:var(--muted);letter-spacing:.09em}
+.header-place strong{color:#3b3431;font-weight:400}
+.menu-trigger{font-family:var(--display);font-size:12px;letter-spacing:.12em;color:var(--red)}
+.menu-trigger i{background:var(--red)}
+.menu-panel{background:rgba(250,248,245,.99);border-color:#e4ded8}
+.menu-panel a{font-family:var(--heading);font-size:25px;color:#403936;border-color:#e4ded8}
+.menu-panel a:hover{color:var(--red)}
+main{background:var(--paper)}
+.subheader-banner{
+  min-height:132px;
+  display:flex;
+  align-items:center;
+  background-color:#f5f2ec;
+  background-image:linear-gradient(rgba(250,248,245,.18),rgba(250,248,245,.18)),var(--subheader-bg);
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  border-bottom:1px solid #e6dfd8;
+}
+.subheader-inner{width:min(1208px,100%);margin:0 auto;padding:18px 36px 20px;text-align:left}
+.breadcrumbs{font-family:var(--body);font-size:11px;font-weight:300;letter-spacing:.025em;text-transform:none;color:#756862;margin:0 0 7px}
+.breadcrumbs span{color:#ab4d44;padding:0 7px}
+.breadcrumbs a:hover{color:var(--red)}
+.subheader-banner h1{font-family:var(--heading);font-size:clamp(38px,4.2vw,56px);font-weight:300;line-height:1.05;letter-spacing:-.015em;color:#756862;margin:0}
+.hero{max-width:1280px;margin:0 auto;padding:24px 36px 0}
+.hero-image-wrap{max-width:1208px}
+.hero-image{height:clamp(210px,30vw,340px);object-position:center 52%;filter:saturate(.9) contrast(.99)}
+.image-label{background:rgba(250,248,245,.94);font-family:var(--display);font-size:11px;letter-spacing:.05em;text-transform:none;color:#756862;padding:11px 17px}
+.image-label strong{font-family:var(--display);color:var(--red);font-weight:400;letter-spacing:.04em}
+.intro{border-color:var(--line);padding-top:25px;padding-bottom:29px}
+.intro p{font-family:var(--body);font-weight:300;font-size:16px;line-height:1.65;color:#4b4542}
+.intro-facts{font-family:var(--display);font-size:11px;letter-spacing:.06em;text-transform:none;color:var(--muted)}
+.intro-facts span:before{color:var(--gold)}
+.booking{padding-top:55px}
+.kicker{font-family:var(--display);font-size:12px;font-weight:400;letter-spacing:.11em;text-transform:uppercase;color:var(--red)}
+h2,h3{font-family:var(--heading);font-weight:300;color:#3a3330;letter-spacing:-.012em}
+h2{font-size:clamp(40px,5.2vw,62px)}
+.booking-heading p{font-family:var(--body);font-weight:300;color:var(--muted);font-size:15px}
+.form-card{background:#fff;border:1px solid #e5ded8;box-shadow:0 7px 22px rgba(51,39,34,.045)}
+.form-banner{background:var(--red);color:#fff;padding:13px 22px;font-family:var(--display);font-size:14px;font-weight:400;letter-spacing:.025em}
+.form-banner small{font-family:var(--body);font-weight:300;letter-spacing:.04em;text-transform:none;font-size:10px;color:rgba(255,255,255,.82)}
+.form-content{font-family:var(--body)}
+.form-intro{font-family:var(--body);font-size:14px;font-weight:300;color:var(--muted)}
+.form-section{font-family:var(--display);font-size:12px;font-weight:400;letter-spacing:.09em;color:var(--red)}
+label{font-family:var(--body);font-size:12px;font-weight:400;color:#514945}
+input,select,textarea{font-family:var(--body);font-weight:300;font-size:14px;background:#fff;color:#332e2b;border-color:#ddd5cf;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(138,10,40,.08)}
+input::placeholder,textarea::placeholder{color:#a39790}
+select{appearance:auto;-webkit-appearance:menulist;background-image:none!important;padding-right:12px}
+.event-type label{font-family:var(--display);font-weight:400;font-size:12px;color:#645954;border-color:#e1dad4;background:#fff}
+.event-type input:checked+label{background:#f8eff0;border-color:var(--red);color:var(--red)}
+.choice{font-family:var(--body);font-weight:300;border-color:#e1dad4;background:#fff;color:#5a504c}
+.choice input{accent-color:var(--red)}
+.form-note,.consent{font-family:var(--body);font-weight:300;color:#8b807a}
+.form-bottom{border-color:#e9e2dc}
+.form-bottom p{font-family:var(--body);font-weight:300;color:var(--muted)}
+.submit{font-family:var(--display);font-size:13px;font-weight:400;letter-spacing:.09em;background:var(--red);border-color:var(--red);border-radius:0}
+.submit:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.success{font-family:var(--body);border-color:#d6c6c7;background:#f8f2f1;color:#5e3037}
+.side-photo img{filter:saturate(.92)}
+.side-caption{background:#f0ece7;border-left:3px solid var(--red)}
+.side-caption .small{font-family:var(--display);letter-spacing:.11em;color:var(--red)}
+.side-caption h3{font-family:var(--heading);font-size:31px;font-weight:300;color:#3d3532}
+.side-caption p{font-family:var(--body);font-weight:300;color:var(--muted)}
+.side-list{background:#fff;border-color:#e5ded8}
+.side-list h3{font-size:28px;font-weight:300}
+.side-list li{font-family:var(--body);font-weight:300;color:#756862;border-color:#ece6e1}
+.side-list li:before{color:var(--red)}
+.bottom-call{border-color:#e5ded8}
+.bottom-call p{font-family:var(--body);font-weight:300;color:var(--muted)}
+.bottom-call a{font-family:var(--display);font-size:13px;color:var(--red);letter-spacing:.07em;border-color:rgba(138,10,40,.35)}
+.footer{background:#f1ede8;border-color:#e3dbd4}
+.footer-copy{font-family:var(--body);font-weight:300;color:#756862}
+.footer-copy strong{font-family:var(--heading);font-weight:300;color:#3b3431;font-size:19px}
+.footer-contacts{font-family:var(--body);font-weight:300;color:#756862}
+.footer-contacts a{font-family:var(--display);font-weight:400;color:var(--red)}
+.mobile-bar{background:rgba(250,248,245,.98);border-color:#e4ddd7}
+.mobile-bar a{font-family:var(--display);font-weight:400;font-size:11px;letter-spacing:.035em;border-radius:0;border-color:var(--red);color:var(--red)}
+.mobile-bar a.primary{background:var(--red);color:#fff}
 
-    /* Dramatic but restrained restaurant-led first screen. */
-    .hero {
-      position: relative;
-      min-height: 565px;
-      overflow: hidden;
-      isolation: isolate;
-      display: flex;
-      align-items: center;
-      color: #fff;
-      background: var(--espresso);
-    }
-    .hero-photo {
-      position: absolute;
-      z-index: -2;
-      inset: 0;
-      /* Prefer the original full-size photo; keep the supplied thumbnail as a fallback. */
-      background-image: url('https://terrasa-bar.ru/wp-content/uploads/2023/01/PAG04838.jpg'), url('https://terrasa-bar.ru/wp-content/uploads/2023/01/PAG04838-300x200.jpg');
-      background-repeat: no-repeat, no-repeat;
-      background-size: cover, cover;
-      background-position: center 50%, center 50%;
-      transform: scale(1);
-      animation: hero-drift 24s ease-in-out infinite alternate;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(34,28,24,.78) 0%, rgba(43,34,28,.54) 48%, rgba(43,34,28,.18) 100%),
-                  linear-gradient(0deg, rgba(34,27,23,.60), transparent 58%);
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      left: 0; right: 0; bottom: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--copper), rgba(189,149,109,.05) 70%);
-    }
-    @keyframes hero-drift { from { transform: scale(1); } to { transform: scale(1.018); } }
-    .hero-inner {
-      position: relative;
-      width: min(1180px, calc(100% - 64px));
-      margin: 0 auto;
-      padding: 150px 0 108px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 260px;
-      align-items: end;
-      gap: 46px;
-    }
-    .hero-copy { max-width: 720px; animation: rise-in .85s .08s both; }
-    @keyframes rise-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      margin: 0 0 17px;
-      color: var(--copper-pale);
-      font-family: var(--sans);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: .23em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before { content: ''; width: 31px; height: 1px; background: var(--copper); }
-    h1, h2, h3 { font-family: var(--serif); }
-    .hero h1 {
-      max-width: 720px;
-      margin: 0;
-      font-size: clamp(45px, 6vw, 78px);
-      font-weight: 400;
-      line-height: .99;
-      letter-spacing: -.01em;
-      text-wrap: balance;
-    }
-    .hero h1 em { color: var(--copper-pale); font-weight: 400; }
-    .hero-note { max-width: 435px; margin: 22px 0 27px; color: rgba(255,255,255,.83); font-size: 13px; line-height: 1.75; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; }
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      min-height: 49px;
-      padding: 0 20px;
-      color: #2f1e16;
-      background: var(--copper-pale);
-      border: 1px solid var(--copper-pale);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      transition: background .22s ease, color .22s ease, border-color .22s ease, transform .22s ease;
-    }
-    .hero-cta:hover { background: #e8d0b6; transform: translateY(-2px); }
-    .hero-cta.secondary {
-      color: #fff;
-      background: rgba(33,26,25,.28);
-      border-color: rgba(255,255,255,.62);
-      backdrop-filter: blur(5px);
-    }
-    .hero-cta.secondary:hover { color: #2f1e16; background: #f1e6d9; border-color: #f1e6d9; }
-    .hero-cta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .22s ease; }
-    .hero-cta:hover svg { transform: translateX(4px); }
-    .hero-card {
-      position: relative;
-      align-self: end;
-      padding: 22px 23px 20px;
-      background: rgba(43,27,19,.83);
-      border: 1px solid rgba(215,185,154,.5);
-      box-shadow: 0 18px 48px rgba(0,0,0,.18);
-      backdrop-filter: blur(7px);
-      animation: rise-in .85s .25s both;
-    }
-    .hero-card::before { content: ''; position: absolute; top: -1px; left: 22px; width: 37px; height: 2px; background: var(--copper-pale); }
-    .hero-card-label { display: block; color: rgba(255,255,255,.62); font-size: 8px; letter-spacing: .2em; text-transform: uppercase; }
-    .hero-card-hours { display: block; margin: 9px 0 4px; color: #fff; font-family: var(--serif); font-size: 31px; font-weight: 400; letter-spacing: -.015em; }
-    .hero-card-caption { color: var(--copper-pale); font-size: 10px; }
-    .hero-bottomline {
-      position: absolute;
-      left: max(32px, calc((100% - 1180px) / 2));
-      right: max(32px, calc((100% - 1180px) / 2));
-      bottom: 27px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      color: rgba(255,255,255,.70);
-      font-size: 9px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .hero-bottomline span { display: inline-flex; align-items: center; gap: 9px; }
-    .hero-bottomline span::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--copper-pale); }
+@media(max-width:850px){
+  .subheader-inner{padding-left:20px;padding-right:20px}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:66px}
+  .subheader-banner{min-height:98px;background-position:center center}
+  .subheader-inner{padding:13px 15px 15px}
+  .breadcrumbs{font-size:9px;margin-bottom:5px}
+  .subheader-banner h1{font-size:39px;line-height:1.02}
+  .hero{padding:14px 15px 0}
+  .hero-image{height:205px;object-position:center 52%}
+  .image-label{padding:8px 11px;font-size:9px}
+  .intro{padding:18px 16px 21px}
+  .intro p{font-size:14px}
+  .intro-facts{font-size:10px}
+  .booking{padding-top:39px}
+  h2{font-size:clamp(36px,9vw,48px)}
+  .form-banner{font-size:12px;padding:12px 14px}
+  .form-banner small{font-size:9px}
+  .form-section{font-size:11px}
+  label{font-size:11px}
+  input,select,textarea{font-size:13px}
+  .event-type label{font-size:10px}
+  .side-caption h3{font-size:25px}
+  .side-list h3{font-size:23px}
+  .bottom-call a{font-size:12px}
+  .footer-copy strong{font-size:16px}
+  .mobile-bar a{font-size:10px}
+}
 
-    .booking-wrap { position: relative; padding: 72px 24px 82px; background: var(--cream); }
-    .booking-inner { width: min(1180px, 100%); margin: 0 auto; }
-    .booking-heading { display: flex; align-items: end; justify-content: space-between; gap: 26px; margin: 0 0 25px; }
-    .booking-heading .heading-main { max-width: 620px; }
-    .booking-heading .eyebrow { color: var(--brown-2); margin: 0 0 9px; }
-    .booking-heading h2 { margin: 0; color: var(--espresso); font-size: clamp(32px, 4vw, 47px); font-weight: 400; line-height: 1.05; letter-spacing: -.02em; }
-    .booking-heading p { max-width: 390px; margin: 0 0 3px; color: var(--muted); font-size: 11px; line-height: 1.75; }
-    .booking-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, .75fr); gap: 18px; align-items: stretch; }
-    .booking-card {
-      position: relative;
-      padding: 33px 36px 30px;
-      background: var(--paper);
-      border: 1px solid #e6ddd3;
-      box-shadow: var(--shadow);
-    }
-    .card-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
-    .card-kicker { margin: 0 0 6px; color: var(--brown-2); font-size: 8px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
-    .booking-card h3 { margin: 0; color: var(--espresso); font-size: 26px; font-weight: 400; line-height: 1.12; }
-    .card-counter { color: #a48d7b; font-family: var(--serif); font-size: 17px; white-space: nowrap; }
-    .progress-track { height: 2px; margin: 0 0 10px; overflow: hidden; background: #e9e0d7; }
-    .progress-track span { display: block; width: 0; height: 100%; background: var(--brown-2); transition: width .35s ease; }
-    .progress-caption { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 22px; color: #9a8b7e; font-size: 9px; }
-    .progress-caption strong { color: var(--brown); font-weight: 700; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 14px; }
-    .field { min-width: 0; }
-    .field.full { grid-column: 1 / -1; }
-    label { display: block; margin: 0 0 7px; color: #5d483a; font-size: 10px; font-weight: 700; letter-spacing: .02em; }
-    .field input, .field select, .field textarea {
-      display: block;
-      width: 100%;
-      min-width: 0;
-      min-height: 47px;
-      padding: 11px 13px;
-      color: var(--ink);
-      background: #fff;
-      border: 1px solid #dcd0c4;
-      border-radius: 1px;
-      outline: none;
-      font-family: var(--sans);
-      font-size: 13px;
-      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--brown-2); box-shadow: 0 0 0 3px rgba(137,99,76,.10); background: #fffdfa; }
-    .field input::placeholder, .field textarea::placeholder { color: #aa9d92; }
-    .field select {
-      appearance: none;
-      padding-right: 35px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23745a49' stroke-width='1.5'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 13px center;
-    }
-    .field textarea { min-height: 76px; resize: vertical; }
-    .time-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; min-width: 0; }
-    .custom-time-wrap { min-width: 0; margin-top: 9px; animation: rise-in .2s ease both; }
-    .custom-time-wrap[hidden] { display: none !important; }
-    .custom-time-wrap > label { margin-bottom: 6px; }
-    .custom-time-wrap input { width: 100%; min-width: 0; }
-    .time-hint { display: block; margin-top: 5px; color: #8e8176; font-size: 9px; line-height: 1.4; }
-    .guest-control { display: grid; grid-template-columns: 42px minmax(0,1fr) 42px; align-items: stretch; }
-    .guest-control button { border: 1px solid #dcd0c4; color: var(--brown); background: #f6f0e9; font-size: 19px; line-height: 1; transition: background .15s ease; }
-    .guest-control button:hover { background: #e9ddd0; }
-    .guest-control input { border-left: 0; border-right: 0; text-align: center; border-radius: 0; }
-    .guest-control button:first-child { border-radius: 1px 0 0 1px; }
-    .guest-control button:last-child { border-radius: 0 1px 1px 0; }
-    .form-submit-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 21px; padding-top: 18px; border-top: 1px solid var(--line); }
-    .form-submit-row small { max-width: 340px; color: #8e8176; font-size: 9px; line-height: 1.55; }
-    .submit-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 17px;
-      flex: 0 0 auto;
-      min-height: 49px;
-      padding: 0 21px;
-      color: #fff;
-      background: var(--brown);
-      border: 1px solid var(--brown);
-      border-radius: 1px;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
-    }
-    .submit-btn:hover { background: var(--espresso); border-color: var(--espresso); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(52,35,25,.16); }
-    .submit-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .2s ease; }
-    .submit-btn:hover svg { transform: translateX(4px); }
-    .success-message { display: none; margin-top: 17px; padding: 15px 16px; background: #f3ece3; border: 1px solid #d8c5b2; color: #573d2d; font-size: 11px; line-height: 1.65; }
-    .success-message.show { display: block; animation: rise-in .3s ease both; }
 
-    .booking-aside {
-      position: relative;
-      min-height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      overflow: hidden;
-      color: #fff;
-      background: var(--cocoa);
-      isolation: isolate;
-    }
-    .aside-photo {
-      position: absolute;
-      z-index: -2;
-      inset: 0;
-      background-color: #3b3028;
-      /* Use the full-size WordPress image first; keep the thumbnail as a fallback. */
-      background-image: url('https://terrasa-bar.ru/wp-content/uploads/2023/01/PAG04940.jpg'), url('https://terrasa-bar.ru/wp-content/uploads/2023/01/PAG04940-200x300.jpg');
-      background-repeat: no-repeat, no-repeat;
-      background-size: cover, cover;
-      background-position: center 42%, center 42%;
-      opacity: 1;
-    }
-    .booking-aside::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(circle at 78% 12%, rgba(208,179,148,.16), transparent 38%), linear-gradient(145deg, rgba(70,59,51,.10), rgba(35,29,25,.45)); }
-    .aside-content { position: relative; z-index: 1; padding: 28px 28px 25px; }
-    .aside-content .eyebrow { margin-bottom: 13px; font-size: 8px; }
-    .booking-aside h3 { max-width: 300px; margin: 0 0 12px; color: #fff; font-size: 31px; font-weight: 400; line-height: 1.05; letter-spacing: -.01em; }
-    .aside-copy { max-width: 305px; margin: 0 0 22px; color: rgba(255,255,255,.75); font-size: 10px; line-height: 1.8; }
-    .aside-rule { height: 1px; margin: 0 0 18px; background: rgba(255,255,255,.22); }
-    .aside-summary-label { display: block; margin-bottom: 7px; color: var(--copper-pale); font-size: 8px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-    .aside-summary { margin: 0; color: #fff; font-family: var(--serif); font-size: 18px; line-height: 1.3; }
-    .aside-contact { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 19px; }
-    .aside-phone { color: var(--copper-pale); font-family: var(--serif); font-size: 20px; white-space: nowrap; }
-    .aside-phone:hover { color: #fff; }
-    .aside-open { color: rgba(255,255,255,.55); font-size: 8px; text-align: right; line-height: 1.55; }
-    .aside-open strong { display: block; color: #fff; font-size: 10px; font-weight: 400; }
+/* Motion and responsive refinement — restrained, editorial, and aligned with the original site. */
+.subheader-banner h1,h1,h2,.side-caption h3,.side-list h3,.footer-copy strong{
+  font-family:var(--heading);font-weight:300;font-synthesis:none;letter-spacing:-.018em;
+}
+.menu-trigger,.menu-panel a,.form-banner,.form-section,.event-type label,.submit,.mobile-bar a,.bottom-call a{
+  font-family:var(--display);font-weight:300;font-synthesis:none;
+}
+body{font-family:var(--body);font-weight:300;font-synthesis:none}
+:root{
+  --motion-ease:cubic-bezier(.22,.7,.25,1);
+  --motion-fast:220ms;
+}
+html{overflow-x:hidden}
+body{overflow-x:hidden}
+.site-header{transition:background .28s ease,box-shadow .28s ease,border-color .28s ease}
+.site-header.is-scrolled{background:rgba(250,248,245,.985);box-shadow:0 7px 24px rgba(48,38,34,.065);border-bottom-color:#d8cec7}
+.menu-trigger .bars i{transition:transform .28s var(--motion-ease),width .28s ease,opacity .18s ease}
+.menu-trigger[aria-expanded="true"] .bars i:first-child{transform:translateY(8px) rotate(45deg)}
+.menu-trigger[aria-expanded="true"] .bars i:nth-child(2){opacity:0;width:0}
+.menu-trigger[aria-expanded="true"] .bars i:last-child{transform:translateY(-8px) rotate(-45deg)}
+.menu-panel{display:block;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px);transition:opacity .24s ease,transform .28s var(--motion-ease),visibility .24s ease}
+.menu-panel.open{display:block;opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.menu-panel a{transition:color .2s ease,padding-left .2s ease}
+.menu-panel a:hover{padding-left:7px}
+.subheader-banner{position:relative;overflow:hidden;animation:subheaderFade .7s ease both}
+.subheader-banner:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;animation:lineReveal .85s .25s var(--motion-ease) forwards}
+.subheader-inner{position:relative;z-index:1}
+.subheader-banner h1{animation:titleRise .75s .08s var(--motion-ease) both}
+.hero-image-wrap{overflow:hidden;isolation:isolate}
+.hero-image{transform:scale(1.055);animation:heroSettle 1.2s .15s var(--motion-ease) forwards;will-change:transform}
+.hero-image-wrap:after{content:"";position:absolute;z-index:2;inset:0;background:var(--red);transform:scaleX(1);transform-origin:right;pointer-events:none;animation:photoWipe .95s .12s var(--motion-ease) forwards}
+.image-label{transition:padding .25s ease,background .25s ease}
+.hero-image-wrap:hover .image-label{padding-left:24px;background:rgba(250,248,245,.98)}
+.arrow-link b{transition:transform .24s var(--motion-ease)}
+.arrow-link:hover b{transform:translateX(7px)}
+.form-card{transition:box-shadow .3s ease,border-color .3s ease}
+.form-card:hover{box-shadow:0 15px 34px rgba(49,37,33,.075);border-color:#d9cec7}
+input,select,textarea{transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.field:focus-within label{color:var(--red)}
+.event-type label{transition:transform .2s var(--motion-ease),border-color .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.event-type:hover label{transform:translateY(-2px);border-color:#b78a8c;box-shadow:0 4px 12px rgba(138,10,40,.06)}
+.event-type input:checked+label{box-shadow:inset 0 0 0 1px rgba(138,10,40,.08)}
+.choice{transition:border-color .18s ease,background .18s ease,color .18s ease}
+.choice:has(input:checked){border-color:#bd9a9d;background:#faf3f3;color:var(--red)}
+.submit{position:relative;overflow:hidden;transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s var(--motion-ease)}
+.submit:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(138,10,40,.16)}
+.submit span{display:inline-block;transition:transform .22s var(--motion-ease)}
+.submit:hover span{transform:translateX(5px)}
+.side-photo img{transition:transform .8s var(--motion-ease),filter .5s ease}
+.side-photo:hover img{transform:scale(1.045);filter:saturate(1)}
+.side-caption,.side-list{transition:transform .3s var(--motion-ease),border-color .3s ease,box-shadow .3s ease}
+.side-caption:hover,.side-list:hover{transform:translateY(-3px);box-shadow:0 9px 22px rgba(49,37,33,.055)}
+.mobile-bar a{transition:background .2s ease,color .2s ease,transform .2s ease}
+.mobile-bar a:active{transform:scale(.98)}
+/* Reveal-on-scroll is enabled only after JS starts, so content remains visible without JS. */
+.js-motion .reveal{opacity:0;transform:translateY(24px);transition:opacity .72s var(--motion-ease),transform .72s var(--motion-ease)}
+.js-motion .reveal.is-visible{opacity:1;transform:translateY(0)}
+.side-photo.reveal{transition-delay:.04s}
+.side-caption.reveal{transition-delay:.12s}
+.side-list.reveal{transition-delay:.2s}
+@keyframes subheaderFade{from{opacity:.55}to{opacity:1}}
+@keyframes lineReveal{to{transform:scaleX(1)}}
+@keyframes titleRise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroSettle{to{transform:scale(1)}}
+@keyframes photoWipe{to{transform:scaleX(0)}}
+@media(max-width:640px){
+  .header-inner{display:flex;justify-content:space-between;gap:10px;padding-left:15px;padding-right:15px}
+  .menu-trigger{flex:0 0 auto}
+  .header-phone{flex:0 1 auto;min-width:0;font-size:clamp(12px,3.7vw,15px);text-align:center}
+  .header-place{flex:0 1 108px;max-width:108px;min-width:0;white-space:normal;font-size:8px;line-height:1.45}
+  .hero-image-wrap:after{animation-duration:.78s}
+  .hero-image{height:205px;object-position:center 52%}
+  .booking-layout,.form-card,.side-column,.field,.event-type{min-width:0;max-width:100%}
+  .grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:9px}
+  .field input,.field select,.field textarea{width:100%;max-width:100%;min-width:0}
+  .event-types{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .choice-row{max-width:100%}
+  .form-banner{flex-wrap:wrap}
+  .side-column{width:100%}
+  .footer-inner{min-width:0}
+}
+@media(max-width:370px){
+  .header-inner{display:flex;gap:8px}
+  .header-phone{font-size:13px;letter-spacing:0}
+  .header-place{display:none}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .field.full{grid-column:auto}
+  .side-column{grid-template-columns:minmax(0,1fr)}
+  .side-photo{grid-column:auto}
+  .form-content{padding-left:11px;padding-right:11px}
+  .mobile-bar{gap:6px;padding-left:8px;padding-right:8px}
+  .mobile-bar a{font-size:9px;letter-spacing:.025em}
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .subheader-banner,.subheader-banner h1,.hero-image,.hero-image-wrap:after{animation:none!important;transform:none!important}
+  .js-motion .reveal,.js-motion .reveal.is-visible{opacity:1!important;transform:none!important;transition:none!important}
+  .site-header,.menu-panel,.menu-trigger .bars i,.side-photo img,.submit{transition:none!important}
+}
 
-    .footer { padding: 21px 24px; color: var(--muted); background: var(--cream); border-top: 1px solid var(--line); }
-    .footer-inner { width: min(1180px,100%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .footer-brand { display: flex; align-items: center; color: var(--espresso); }
-    .footer-logo {
-      display: block;
-      width: 138px;
-      height: 52px;
-      object-fit: contain;
-      object-position: left center;
-      /* Recolor the light logo for the light footer while keeping its original silhouette. */
-      filter: brightness(0) saturate(100%) sepia(11%) hue-rotate(345deg) saturate(520%) brightness(43%) contrast(92%);
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 10px; }
-    .footer-links a { color: var(--brown); }
-    .footer-links a:hover { color: var(--espresso); }
-    .mobile-bar { display: none; }
-
-    @media (max-width: 850px) {
-      .header-inner { width: calc(100% - 38px); }
-      .hero { min-height: 570px; }
-      .hero-inner { width: calc(100% - 38px); grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; }
-      .hero h1 { font-size: clamp(43px, 7vw, 62px); }
-      .booking-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
-      .booking-heading p { max-width: 560px; }
-      .booking-layout { grid-template-columns: minmax(0,1fr) 280px; gap: 12px; }
-      .booking-card { padding: 26px 23px 24px; }
-      .aside-content { padding: 24px 21px; }
-      .booking-aside h3 { font-size: 27px; }
-      .aside-contact { align-items: flex-start; flex-direction: column; }
-      .aside-open { text-align: left; }
-    }
-    @media (max-width: 680px) {
-      html { scroll-padding-top: 70px; }
-      .site-header { background: rgba(48,41,35,.93); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); }
-      .header-inner { width: calc(100% - 28px); min-height: 69px; gap: 10px; }
-      .brand-logo { width: 145px; height: 56px; max-width: 42vw; }
-      .header-right { gap: 9px; }
-      .header-address { display: none; }
-      .header-phone { font-size: 11px; }
-      .menu-toggle { display: block; flex: 0 0 42px; }
-      .hero { min-height: 575px; align-items: flex-end; }
-      .hero-photo { background-size: cover, cover; background-position: center 48%, center 48%; }
-      .hero::before { background: linear-gradient(90deg, rgba(34,28,24,.76), rgba(43,34,28,.46)), linear-gradient(0deg, rgba(34,27,23,.74), transparent 85%); }
-      .hero-inner { width: calc(100% - 34px); padding: 128px 0 82px; display: block; }
-      .hero-copy { max-width: 520px; }
-      .hero .eyebrow { font-size: 8px; letter-spacing: .18em; margin-bottom: 13px; }
-      .hero h1 { font-size: clamp(43px, 12vw, 61px); line-height: 1.02; }
-      .hero-note { max-width: 360px; margin: 17px 0 21px; font-size: 11px; }
-      .hero-cta { min-height: 46px; padding: 0 16px; font-size: 9px; }
-      .hero-card { display: inline-block; margin-top: 23px; padding: 13px 15px 12px; }
-      .hero-card-hours { font-size: 24px; margin: 5px 0 1px; }
-      .hero-bottomline { left: 17px; right: 17px; bottom: 20px; flex-wrap: wrap; justify-content: flex-start; gap: 9px 16px; font-size: 7px; }
-      .hero-bottomline span { gap: 6px; }
-      .booking-wrap { padding: 45px 11px 48px; }
-      .booking-heading { margin-bottom: 18px; }
-      .booking-heading .eyebrow { font-size: 8px; }
-      .booking-heading h2 { font-size: 34px; }
-      .booking-heading p { font-size: 10px; line-height: 1.65; }
-      .booking-layout { grid-template-columns: 1fr; gap: 11px; }
-      .booking-card { padding: 23px 14px 18px; }
-      .card-topline { margin-bottom: 15px; }
-      .booking-card h3 { font-size: 23px; }
-      .card-counter { font-size: 14px; }
-      .progress-caption { font-size: 8px; margin-bottom: 17px; }
-      .form-grid { gap: 13px 8px; }
-      label { font-size: 9px; margin-bottom: 6px; }
-      .field input, .field select, .field textarea { min-height: 44px; padding: 9px 9px; font-size: 12px; }
-      .field textarea { min-height: 67px; }
-      .field select { padding-right: 23px; background-position: right 8px center; }
-      .guest-control { grid-template-columns: 37px minmax(0,1fr) 37px; }
-      .form-submit-row { align-items: stretch; flex-direction: column; gap: 12px; margin-top: 17px; padding-top: 15px; }
-      .form-submit-row small { max-width: none; font-size: 8px; }
-      .submit-btn { width: 100%; min-height: 48px; }
-      .booking-aside { min-height: 340px; }
-      .aside-content { padding: 24px 20px 21px; }
-      .booking-aside h3 { max-width: 280px; font-size: 29px; }
-      .aside-contact { flex-direction: row; align-items: center; }
-      .aside-phone { font-size: 19px; }
-      .aside-open { text-align: right; }
-      .footer { padding: 18px 14px calc(78px + env(safe-area-inset-bottom)); }
-      .footer-inner { align-items: flex-start; flex-direction: column; gap: 13px; }
-      .footer-links { gap: 10px 15px; font-size: 8px; }
-      .mobile-bar {
-        position: fixed;
-        z-index: 30;
-        inset: auto 0 0;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 7px;
-        padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
-        background: rgba(252,250,246,.97);
-        border-top: 1px solid #dfd3c7;
-        box-shadow: 0 -5px 18px rgba(42,27,20,.09);
-        backdrop-filter: blur(9px);
-      }
-      .mobile-bar a,
-      .mobile-bar button { min-width: 0; min-height: 44px; padding: 0 5px; display: flex; align-items: center; justify-content: center; border: 1px solid #cbb8a7; color: var(--brown); background: transparent; font-size: 9px; font-weight: 700; letter-spacing: .02em; text-align: center; white-space: nowrap; }
-      .mobile-bar a.book { color: #fff; background: var(--brown); border-color: var(--brown); }
-      .mobile-bar button.menu-placeholder { color: #f2e9df; border-color: rgba(242,233,223,.35); background: rgba(255,255,255,.04); opacity: 1; cursor: default; }
-    }
-    @media (max-width: 390px) {
-      .header-phone { display: none; }
-      .hero { min-height: 555px; }
-      .hero h1 { font-size: 42px; }
-      .form-grid { column-gap: 10px; }
-      .field input, .field select { font-size: 11px; }
-      .aside-contact { align-items: flex-start; flex-direction: column; }
-      .aside-open { text-align: left; }
-    }
-
-    /* Keep the four compact booking fields in a clean two-column grid on phones. */
-    @media (max-width: 680px) {
-      /* Keep date and time as two genuinely separate, equal-width grid cells on iOS. */
-      .form-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        column-gap: 12px;
-        row-gap: 14px;
-        align-items: start;
-      }
-      .form-grid > .field:not(.full),
-      .form-grid > .field.full {
-        min-width: 0;
-        max-width: 100%;
-      }
-      .form-grid > .field:not(.full) { width: 100%; }
-      .time-field {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        overflow: hidden;
-      }
-      #booking-date,
-      #booking-time,
-      #booking-time-custom,
-      #booking-guests,
-      #booking-name,
-      #booking-phone {
-        display: block;
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        min-inline-size: 0 !important;
-        box-sizing: border-box !important;
-      }
-      #booking-date,
-      #booking-time-custom {
-        padding-left: 7px;
-        padding-right: 7px;
-        -webkit-appearance: none;
-        appearance: none;
-      }
-      #booking-date::-webkit-date-and-time-value,
-      #booking-time-custom::-webkit-date-and-time-value {
-        width: 100%;
-        margin: 0;
-        padding: 0;
-        text-align: left;
-      }
-      #booking-time-custom::-webkit-calendar-picker-indicator,
-      #booking-date::-webkit-calendar-picker-indicator {
-        margin: 0;
-        padding: 0;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-    /* Terrassa brand background update: keep the booking form card unchanged. */
-    body { background: #211A19; }
-    .site-header {
-      background: linear-gradient(180deg, rgba(33,26,25,.96), rgba(33,26,25,.90));
-      border-bottom-color: rgba(255,255,255,.13);
-    }
-    .mobile-nav { background: rgba(33,26,25,.98); }
-
-    /* The form card remains on its original light surface; only the page around it changes. */
-    .booking-wrap { background: #211A19; }
-    .booking-heading .eyebrow { color: #c9ad91; }
-    .booking-heading h2 { color: #f2e9df; }
-    .booking-heading p { color: rgba(242,233,223,.72); }
-
-    .footer {
-      color: rgba(242,233,223,.72);
-      background: #211A19;
-      border-top: 1px solid rgba(255,255,255,.14);
-    }
-    .footer-brand { color: #f2e9df; }
-    .footer-logo {
-      /* On the new dark footer, show the supplied logo in a warm light tone for contrast. */
-      filter: brightness(0) invert(1) sepia(12%) saturate(350%) hue-rotate(340deg);
-      opacity: .94;
-    }
-    .footer-links a, .footer-links span { color: rgba(242,233,223,.84); }
-    .footer-links a:hover { color: #d0b394; }
-
-    /* Warm light booking card against the original dark chocolate page background. */
-    .booking-card {
-      background: #F1EBE4;
-      border-color: #e1d6cb;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, .20);
-    }
-    .booking-card .field input,
-    .booking-card .field select,
-    .booking-card .field textarea {
-      background-color: #FFFCF8;
-      border-color: #d8cbbf;
-    }
-    .booking-card .field input:focus,
-    .booking-card .field select:focus,
-    .booking-card .field textarea:focus {
-      background-color: #fff;
-      border-color: #8B634B;
-      box-shadow: 0 0 0 3px rgba(139, 99, 75, .12);
-    }
-    .booking-card .progress-track { background: #dfd3c7; }
-    .booking-card .progress-track span { background: #8B634B; }
-    .booking-card .card-counter { color: #8B634B; }
-    .booking-card .guest-control button {
-      color: #73503c;
-      background: #e9dfd6;
-      border-color: #d8cbbf;
-    }
-    .booking-card .guest-control button:hover { background: #ded0c4; }
-    .booking-card .submit-btn {
-      background: #8B634B;
-      border-color: #8B634B;
-    }
-    .booking-card .submit-btn:hover {
-      background: #76523f;
-      border-color: #76523f;
-    }
-    .booking-card .success-message {
-      background: #e9dfd6;
-      border-color: #d5c3b2;
-      color: #493426;
-    }
-
-    @media (max-width: 680px) {
-      .site-header { background: rgba(33,26,25,.96); }
-      .mobile-bar {
-        background: rgba(33,26,25,.97);
-        border-top-color: rgba(255,255,255,.16);
-        box-shadow: 0 -5px 18px rgba(0,0,0,.22);
-      }
-      .mobile-bar a { color: #f2e9df; border-color: rgba(242,233,223,.35); }
-      .mobile-bar button.menu-placeholder { color: #f2e9df; border-color: rgba(242,233,223,.35); background: rgba(255,255,255,.04); }
-      .mobile-bar a.book { color: #211A19; background: #c9ad91; border-color: #c9ad91; }
-    }
-  </style>
+</style>
 </head>
 <body>
-  <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Terrassa restobar">
-        <img class="brand-logo" src="https://terrasa-bar.ru/wp-content/uploads/2022/07/6d4f4d9d-9389-4cb6-869d-d46c5e095f83-1.png" alt="Официальный логотип Terrassa restobar">
-      </a>
-      <div class="header-right">
-        <div class="header-address">Энгельс · ул. Пушкина, 3</div>
-        <a class="header-phone" href="tel:+78452744455">+7 (8452) 74-44-55</a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
-      </div>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="menu-trigger" id="menu-trigger" aria-expanded="false" aria-controls="menu-panel" aria-label="Открыть меню"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-word">Меню</span></button>
+    <a class="header-phone" href="tel:+78462075525">+7 (846) 207-55-25</a>
+    <div class="header-place">Самара<strong>Красноармейская, 4</strong></div>
+  </div>
+  <nav class="menu-panel" id="menu-panel" aria-label="Навигация">
+    <div class="menu-panel-inner">
+      <a href="https://domvakano.ru/">Главная</a>
+      <a href="https://domvakano.ru/kuhmisterskaya/">Кухмистерская 1903</a>
+      <a href="https://domvakano.ru/banketnyj-zal/">Банкетный зал</a>
+      <a href="https://domvakano.ru/news/">Новости и мероприятия</a>
     </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Навигация">
-      <a href="#booking">Бронирование</a>
-      <a href="tel:+78452744455">Позвонить в ресторан</a>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-photo" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">Terrassa restobar · Энгельс</p>
-          <h1 id="page-title">Вечер начинается<br><em>с вашего столика</em></h1>
-          <p class="hero-note">Выберите дату и время — оставьте детали визита, а администратор свяжется с вами для подтверждения бронирования.</p>
-          <div class="hero-actions">
-            <a class="hero-cta" href="#booking">Забронировать столик <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
-            <a class="hero-cta secondary" href="https://terrasa-bar.ru/#menu">Посмотреть меню <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
-          </div>
-        </div>
-        <div class="hero-card" aria-label="Часы работы ресторана">
-          <span class="hero-card-label">Ждём вас ежедневно</span>
-          <strong class="hero-card-hours">12:00 — 00:00</strong>
-          <span class="hero-card-caption">Вид на Волгу · уютная веранда</span>
-        </div>
-      </div>
-      <div class="hero-bottomline"><span>Панорамный зал</span><span>Летняя веранда</span><span>Энгельс · Пушкина, 3</span></div>
-    </section>
-
-    <section class="booking-wrap" id="booking">
-      <div class="booking-inner">
-        <div class="booking-heading">
-          <div class="heading-main">
-            <p class="eyebrow">Бронирование · 01</p>
-            <h2>Спланируем ваш визит</h2>
-          </div>
-          <p>Укажите, когда и на сколько гостей нужен столик. Мы получим вашу заявку и уточним детали по телефону.</p>
-        </div>
-
-        <div class="booking-layout">
-          <div class="booking-card">
-            <div class="card-topline">
-              <div><p class="card-kicker">Ваш вечер в Terrassa</p><h3>Детали бронирования</h3></div>
-              <span class="card-counter">01</span>
-            </div>
-            <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
-            <div class="progress-caption"><span id="progress-label">Начнём с деталей визита</span><strong id="progress-value">0% заполнено</strong></div>
-
-            <form id="booking-form" novalidate>
-              <div class="form-grid">
-                <div class="field full">
-                  <label for="booking-type">Формат посещения *</label>
-                  <select id="booking-type" data-required required>
-                    <option value="">Выберите формат</option>
-                    <option>Столик в ресторане</option>
-                    <option>Банкет / торжество</option>
-                    <option>День рождения / юбилей</option>
-                    <option>Корпоратив / деловая встреча</option>
-                    <option>Другое мероприятие</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="booking-date">Дата посещения *</label>
-                  <input id="booking-date" type="date" data-required required>
-                </div>
-                <div class="field">
-                  <label for="booking-time">Желаемое время *</label>
-                  <div class="time-field">
-                    <select id="booking-time" data-required required>
-                      <option value="">Выберите время</option>
-                    <option value="12:00">12:00</option>
-                    <option value="12:30">12:30</option>
-                    <option value="13:00">13:00</option>
-                    <option value="13:30">13:30</option>
-                    <option value="14:00">14:00</option>
-                    <option value="14:30">14:30</option>
-                    <option value="15:00">15:00</option>
-                    <option value="15:30">15:30</option>
-                    <option value="16:00">16:00</option>
-                    <option value="16:30">16:30</option>
-                    <option value="17:00">17:00</option>
-                    <option value="17:30">17:30</option>
-                    <option value="18:00">18:00</option>
-                    <option value="18:30">18:30</option>
-                    <option value="19:00">19:00</option>
-                    <option value="19:30">19:30</option>
-                    <option value="20:00">20:00</option>
-                    <option value="20:30">20:30</option>
-                    <option value="21:00">21:00</option>
-                    <option value="21:30">21:30</option>
-                    <option value="22:00">22:00</option>
-                    <option value="22:30">22:30</option>
-                    <option value="23:00">23:00</option>
-                    <option value="23:30">23:30</option>
-                    <option value="00:00">00:00</option>
-                      <option value="custom">Предложить своё время</option>
-                    </select>
-                    <div class="custom-time-wrap" id="custom-time-wrap" hidden>
-                      <label for="booking-time-custom">Ваш вариант времени</label>
-                      <input id="booking-time-custom" type="time" step="60" aria-describedby="custom-time-hint">
-                      <small class="time-hint" id="custom-time-hint">Можно указать своё время в промежутке с 12:00 до 00:00.</small>
-                    </div>
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="booking-guests">Количество гостей *</label>
-                  <div class="guest-control">
-                    <button type="button" data-guests-step="-1" aria-label="Уменьшить количество гостей">−</button>
-                    <input id="booking-guests" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="2" data-required required>
-                    <button type="button" data-guests-step="1" aria-label="Увеличить количество гостей">+</button>
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="booking-name">Ваше имя *</label>
-                  <input id="booking-name" type="text" autocomplete="name" placeholder="Как к вам обращаться" data-required required>
-                </div>
-                <div class="field">
-                  <label for="booking-phone">Номер телефона *</label>
-                  <input id="booking-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" data-required required>
-                </div>
-                <div class="field full">
-                  <label for="booking-comment">Пожелания <span style="font-weight:400;color:#9a8b7e">(необязательно)</span></label>
-                  <textarea id="booking-comment" placeholder="Например, повод встречи или пожелания по размещению"></textarea>
-                </div>
-              </div>
-              <div class="form-submit-row">
-                <small>Заявка не подтверждает наличие свободного столика автоматически. Администратор свяжется с вами и подтвердит бронирование.</small>
-                <button class="submit-btn" type="submit">Отправить заявку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
-              </div>
-              <div class="success-message" id="success-message" role="status" aria-live="polite"></div>
-            </form>
-          </div>
-
-          <aside class="booking-aside">
-            <div class="aside-photo" aria-hidden="true"></div>
-            <div class="aside-content">
-              <p class="eyebrow">Ваш выбор</p>
-              <h3>Место для красивого вечера</h3>
-              <p class="aside-copy">Тёплый свет, панорамные окна и атмосфера, в которую хочется возвращаться. Оставьте заявку — поможем организовать ваш визит.</p>
-              <div class="aside-rule"></div>
-              <span class="aside-summary-label">Детали вашей заявки</span>
-              <p class="aside-summary" id="booking-summary">Выберите дату, время и количество гостей — здесь появится краткая сводка.</p>
-              <div class="aside-contact">
-                <a class="aside-phone" href="tel:+78452744455">+7 (8452) 74-44-55</a>
-                <div class="aside-open">Каждый день<strong>12:00 — 00:00</strong></div>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-brand"><img class="footer-logo" src="https://terrasa-bar.ru/wp-content/uploads/2022/07/6d4f4d9d-9389-4cb6-869d-d46c5e095f83-1.png" alt="Официальный логотип Terrassa restobar"></div>
-      <div class="footer-links"><a href="#booking">Бронирование</a><a href="tel:+78452744455">+7 (8452) 74-44-55</a><span>Энгельс, ул. Пушкина, 3</span></div>
-    </div>
-  </footer>
-
-  <nav class="mobile-bar" aria-label="Быстрые действия">
-    <a class="book" href="#booking">Забронировать</a>
-    <button class="menu-placeholder" type="button" disabled aria-label="Меню — демонстрационная кнопка">Меню</button>
-    <a href="tel:+78452744455">Позвонить</a>
   </nav>
-
-  <script>
-    (() => {
-      const toggle = document.getElementById('menu-toggle');
-      const mobileNav = document.getElementById('mobile-nav');
-      const form = document.getElementById('booking-form');
-      const success = document.getElementById('success-message');
-      const dateInput = document.getElementById('booking-date');
-      const timeInput = document.getElementById('booking-time');
-      const customTimeWrap = document.getElementById('custom-time-wrap');
-      const customTimeInput = document.getElementById('booking-time-custom');
-      const guestsInput = document.getElementById('booking-guests');
-      const phoneInput = document.getElementById('booking-phone');
-      const summary = document.getElementById('booking-summary');
-      const progressBar = document.getElementById('progress-bar');
-      const progressLabel = document.getElementById('progress-label');
-      const progressValue = document.getElementById('progress-value');
-      const requiredFields = [...form.querySelectorAll('[data-required]')];
-
-      const closeMenu = () => {
-        if (!toggle) return;
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Открыть меню');
-        mobileNav.classList.remove('open');
-      };
-      toggle.addEventListener('click', () => {
-        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!isOpen));
-        toggle.setAttribute('aria-label', isOpen ? 'Открыть меню' : 'Закрыть меню');
-        mobileNav.classList.toggle('open', !isOpen);
+</header>
+<main>
+  <section class="subheader-banner" aria-labelledby="page-title">
+    <div class="subheader-inner">
+      <div class="breadcrumbs"><a href="https://domvakano.ru/">Главная</a><span> / </span><a href="https://domvakano.ru/banketnyj-zal/">Банкетный зал</a><span> / </span>Заявка на мероприятие</div>
+      <h1 id="page-title">Банкетный зал</h1>
+    </div>
+  </section>
+  <section class="hero" aria-label="Банкетное пространство Кухмистерской">
+    <div class="hero-image-wrap">
+      <img class="hero-image" src="https://domvakano.ru/upload/iblock/655/bon63cn54o8t74y3yhy9jeqgc24mcf48.png" alt="Банкетная сервировка в историческом зале Кухмистерской" fetchpriority="high">
+      <div class="image-label"><strong>Кухмистерская 1903</strong> Пространство для торжеств</div>
+    </div>
+  </section>
+  <section class="intro reveal" aria-label="О банкетном зале">
+    <p>Банкетный зал Кухмистерской — пространство для свадеб, юбилеев, корпоративов и семейных торжеств. Зал вмещает около 70 гостей.</p>
+    <div class="intro-facts"><span>Около 70 гостей</span><span>Летняя веранда</span><span>Проектор и звук</span><span>Парковка</span></div>
+  </section>
+  <section class="booking" id="application">
+    <div class="booking-heading reveal">
+      <div class="kicker">Расскажите о вашем событии</div>
+      <h2>Заявка на мероприятие</h2>
+      <p>Укажите основные детали — это поможет нам подготовиться к разговору и обсудить подходящий формат праздника.</p>
+    </div>
+    <div class="booking-layout">
+      <form class="form-card reveal" id="event-form" novalidate>
+        <div class="form-banner"><span>Заявка в Кухмистерскую</span><small>Предварительное обращение</small></div>
+        <div class="form-content">
+          <p class="form-intro">Оставьте контактные данные и информацию о мероприятии. Администратор свяжется с вами для уточнения деталей.</p>
+          <div class="form-section">Формат мероприятия</div>
+          <div class="event-types">
+            <div class="event-type"><input type="radio" name="event-kind" id="kind-wedding" value="Свадьба" required><label for="kind-wedding">Свадьба</label></div>
+            <div class="event-type"><input type="radio" name="event-kind" id="kind-anniversary" value="Юбилей / день рождения"><label for="kind-anniversary">Юбилей / день рождения</label></div>
+            <div class="event-type"><input type="radio" name="event-kind" id="kind-corporate" value="Корпоратив"><label for="kind-corporate">Корпоратив</label></div>
+            <div class="event-type"><input type="radio" name="event-kind" id="kind-family" value="Семейное торжество"><label for="kind-family">Семейное торжество</label></div>
+          </div>
+          <div class="form-section">Детали события</div>
+          <div class="grid">
+            <div class="field"><label for="event-date">Предполагаемая дата <span class="req">*</span></label><input id="event-date" name="event-date" type="date" required></div>
+            <div class="field"><label for="event-time">Время начала</label><input id="event-time" name="event-time" type="time" step="1800"></div>
+            <div class="field"><label for="event-guests">Количество гостей <span class="req">*</span></label><input id="event-guests" name="event-guests" type="number" min="1" max="70" step="1" value="30" required></div>
+            <div class="field"><label for="event-space">Желаемая площадка</label><select id="event-space" name="event-space" aria-label="Желаемая площадка"><option value="Банкетный зал">Банкетный зал</option><option value="Летняя веранда">Летняя веранда</option><option value="Пока не определились">Пока не определились</option></select></div>
+            <div class="field full"><label>Дополнительные возможности</label><div class="choice-row"><label class="choice"><input type="checkbox" name="extra" value="Проектор"> Проектор</label><label class="choice"><input type="checkbox" name="extra" value="Профессиональный звук"> Профессиональный звук</label><label class="choice"><input type="checkbox" name="extra" value="Летняя веранда"> Летняя веранда</label></div><p class="form-note">Отметьте то, что может понадобиться для вашего мероприятия</p></div>
+            <div class="field full"><label for="event-wishes">Пожелания и детали</label><textarea id="event-wishes" name="event-wishes" placeholder="Расскажите о формате праздника, пожеланиях по меню или организации"></textarea></div>
+          </div>
+          <div class="form-section">Контактная информация</div>
+          <div class="grid">
+            <div class="field"><label for="guest-name">Ваше имя <span class="req">*</span></label><input id="guest-name" name="guest-name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required></div>
+            <div class="field"><label for="guest-phone">Номер телефона <span class="req">*</span></label><input id="guest-phone" name="guest-phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+            <div class="field full"><label for="guest-email">Электронная почта</label><input id="guest-email" name="guest-email" type="email" autocomplete="email" placeholder="name@example.ru"></div>
+          </div>
+          <div class="form-bottom"><p>Отправка заявки не подтверждает бронирование автоматически. Администратор свяжется с вами, чтобы обсудить возможность проведения мероприятия.</p><button class="submit" type="submit">Отправить заявку <span>⟶</span></button></div>
+          <p class="consent">Демонстрационная форма. Данные не отправляются в ресторан; для запуска потребуется подключение к почте или системе обработки заявок.</p>
+          <div class="success" id="success" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+      <aside class="side-column">
+        <div class="side-photo reveal"><img src="https://domvakano.ru/upload/iblock/801/bgrm6ibxixdqs6cynn2kuwltpxchnihg.png" alt="Интерьер банкетного зала с высокими окнами и сервированными столами" loading="lazy"></div>
+        <div class="side-caption reveal"><div class="small">Исторический интерьер</div><h3>Особенное место для важных событий</h3><p>Деревянные потолки, высокие окна и атмосфера особняка 1903 года.</p></div>
+        <div class="side-list reveal"><h3>Для вашего праздника</h3><ul><li>Зал примерно на 70 гостей</li><li>Летняя веранда</li><li>Проектор и профессиональный звук</li><li>Удобная парковка для гостей</li></ul></div>
+      </aside>
+    </div>
+  </section>
+  <section class="bottom-call reveal" id="contacts"><p>Остались вопросы? Свяжитесь с Кухмистерской напрямую.</p><a href="tel:+78462075525">+7 (846) 207-55-25 <span aria-hidden="true">⟶</span></a></section>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <img class="footer-logo" src="https://domvakano.ru/local/templates/domvakano/assets/img/subheader/logo_kuhmisterskaya_new.png" alt="Кухмистерская 1903">
+    <div class="footer-copy"><strong>Кухмистерская Альфреда фон Вакано</strong>443010, Самара, ул. Красноармейская, д. 4</div>
+    <div class="footer-contacts"><a href="tel:+78462075525">+7 (846) 207-55-25</a><a href="mailto:pr@domvakano.ru">pr@domvakano.ru</a><a href="https://domvakano.ru/">domvakano.ru</a></div>
+  </div>
+</footer>
+<div class="mobile-bar"><a class="primary" href="#application">Оставить заявку</a><a href="tel:+78462075525">Позвонить</a></div>
+<script>
+(function(){
+  document.body.classList.add('js-motion');
+  const trigger=document.getElementById('menu-trigger');
+  const panel=document.getElementById('menu-panel');
+  trigger.addEventListener('click',()=>{
+    const opened=panel.classList.toggle('open');
+    trigger.setAttribute('aria-expanded',String(opened));
+  });
+  panel.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+    panel.classList.remove('open');trigger.setAttribute('aria-expanded','false');
+  }));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){panel.classList.remove('open');trigger.setAttribute('aria-expanded','false');}
+  });
+  const header=document.querySelector('.site-header');
+  const updateHeader=()=>header.classList.toggle('is-scrolled',window.scrollY>18);
+  updateHeader();
+  window.addEventListener('scroll',updateHeader,{passive:true});
+  const revealItems=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const revealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target);}
       });
-      mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-
-      const today = new Date();
-      const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-      dateInput.min = localDate;
-
-      function chosenTime() {
-        return timeInput.value === 'custom' ? customTimeInput.value : timeInput.value;
-      }
-      function isValidOpeningTime(value) {
-        if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return false;
-        return value === '00:00' || (value >= '12:00' && value <= '23:59');
-      }
-      timeInput.addEventListener('change', () => {
-        const customSelected = timeInput.value === 'custom';
-        customTimeWrap.hidden = !customSelected;
-        customTimeInput.required = customSelected;
-        if (!customSelected) customTimeInput.value = '';
-        updateProgress();
-        updateDynamicDetails();
-      });
-      customTimeInput.addEventListener('input', () => { updateProgress(); updateDynamicDetails(); });
-      customTimeInput.addEventListener('change', () => { updateProgress(); updateDynamicDetails(); });
-
-      document.querySelectorAll('[data-guests-step]').forEach(button => {
-        button.addEventListener('click', () => {
-          const step = Number(button.dataset.guestsStep);
-          const current = Number.parseInt(guestsInput.value || '2', 10);
-          guestsInput.value = String(Math.max(1, Math.min(200, current + step)));
-          updateDynamicDetails();
-        });
-      });
-      guestsInput.addEventListener('input', () => {
-        if (guestsInput.value !== '') {
-          const count = Number.parseInt(guestsInput.value, 10);
-          if (Number.isFinite(count)) guestsInput.value = String(Math.min(Math.max(count, 1), 200));
-        }
-        updateDynamicDetails();
-      });
-      guestsInput.addEventListener('blur', () => {
-        if (guestsInput.value !== '') guestsInput.value = String(Math.max(1, Math.min(200, Number.parseInt(guestsInput.value, 10) || 1)));
-        updateDynamicDetails();
-      });
-      phoneInput.addEventListener('input', () => {
-        phoneInput.value = phoneInput.value.replace(/[^0-9+()\-\s]/g, '').slice(0, 22);
-        updateProgress();
-      });
-      requiredFields.forEach(field => field.addEventListener('input', () => { updateProgress(); updateDynamicDetails(); }));
-      requiredFields.forEach(field => field.addEventListener('change', () => { updateProgress(); updateDynamicDetails(); }));
-
-      function updateProgress() {
-        const done = requiredFields.filter(field => {
-          if (field === timeInput) {
-            return timeInput.value === 'custom' ? isValidOpeningTime(customTimeInput.value) : timeInput.value !== '';
-          }
-          return field.value.trim() !== '';
-        }).length;
-        const percent = Math.round(done / requiredFields.length * 100);
-        progressBar.style.width = percent + '%';
-        progressValue.textContent = percent + '% заполнено';
-        progressLabel.textContent = percent === 100 ? 'Все основные детали указаны' : percent >= 60 ? 'Почти готово — осталось немного' : 'Начнём с деталей визита';
-      }
-      function updateDynamicDetails() {
-        const date = dateInput.value;
-        const time = chosenTime();
-        const guests = guestsInput.value;
-        const pieces = [];
-        if (date) pieces.push(new Date(date + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }));
-        if (time) pieces.push(time);
-        if (guests) pieces.push(guests + ' ' + pluralGuests(Number(guests)));
-        summary.textContent = pieces.length ? pieces.join(' · ') : 'Выберите дату, время и количество гостей — здесь появится краткая сводка.';
-      }
-      function pluralGuests(n) {
-        const value = Math.abs(n) % 100;
-        const last = value % 10;
-        if (value > 10 && value < 20) return 'гостей';
-        if (last > 1 && last < 5) return 'гостя';
-        if (last === 1) return 'гость';
-        return 'гостей';
-      }
-      function escapeHtml(value) {
-        return value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-      }
-
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        const type = document.getElementById('booking-type').value;
-        const date = dateInput.value;
-        const time = chosenTime();
-        const count = Number(guestsInput.value);
-        const name = document.getElementById('booking-name').value.trim();
-        const phone = phoneInput.value.trim();
-        if (!type || !date || !time || !name || !phone || !guestsInput.value) {
-          success.textContent = 'Пожалуйста, заполните все обязательные поля.';
-          success.classList.add('show');
-          return;
-        }
-        if (!isValidOpeningTime(time)) {
-          success.textContent = 'Укажите время в пределах работы ресторана: с 12:00 до 00:00. Можно выбрать готовый вариант или предложить своё время.';
-          success.classList.add('show');
-          customTimeInput.focus();
-          return;
-        }
-        if (!Number.isInteger(count) || count < 1 || count > 200) {
-          success.textContent = 'Укажите количество гостей от 1 до 200.';
-          success.classList.add('show');
-          guestsInput.focus();
-          return;
-        }
-        const dateFormatted = new Date(date + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-        const wishes = document.getElementById('booking-comment').value.trim();
-        success.innerHTML = '<strong>Заявка заполнена!</strong><br>' + escapeHtml(type) + ' · ' + dateFormatted + ' · ' + escapeHtml(time) + ' · ' + count + ' ' + pluralGuests(count) + '.<br>Спасибо, ' + escapeHtml(name) + '! Это демонстрационная версия: данные пока не отправляются в ресторан.' + (wishes ? '<br>Пожелания: ' + escapeHtml(wishes) : '');
-        success.classList.add('show');
-        success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-
-      updateProgress();
-      updateDynamicDetails();
-    })();
-  </script>
+    },{threshold:0.12,rootMargin:'0px 0px -35px 0px'});
+    revealItems.forEach(item=>revealObserver.observe(item));
+  }else{
+    revealItems.forEach(item=>item.classList.add('is-visible'));
+  }
+  const date=document.getElementById('event-date');
+  const now=new Date();
+  date.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const form=document.getElementById('event-form');
+  const phone=document.getElementById('guest-phone');
+  const guests=document.getElementById('event-guests');
+  phone.addEventListener('input',()=>{phone.value=phone.value.replace(/[^0-9+()\-\s]/g,'').slice(0,22);});
+  guests.addEventListener('input',()=>{
+    const digits=guests.value.replace(/\D/g,'');
+    if(!digits){guests.value='';return;}
+    guests.value=String(Math.min(parseInt(digits,10),70));
+  });
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const kind=form.querySelector('input[name="event-kind"]:checked');
+    const name=document.getElementById('guest-name').value.trim();
+    const phoneValue=phone.value.trim();
+    const count=Number(guests.value);
+    if(!kind){alert('Пожалуйста, выберите формат мероприятия.');return;}
+    if(!date.value||!name||!phoneValue){alert('Пожалуйста, заполните дату, имя и номер телефона.');return;}
+    if(!Number.isInteger(count)||count<1||count>70){alert('Укажите количество гостей от 1 до 70.');return;}
+    const extras=[...form.querySelectorAll('input[name="extra"]:checked')].map(x=>x.value);
+    const time=document.getElementById('event-time').value||'Время не указано';
+    const space=document.getElementById('event-space').value;
+    const wishes=document.getElementById('event-wishes').value.trim();
+    const result=document.getElementById('success');
+    result.textContent='Заявка заполнена: '+kind.value+' · '+date.value+' · '+time+' · '+count+' гостей · '+space+'. Контакт: '+name+', '+phoneValue+'. Дополнительно: '+(extras.length?extras.join(', '):'не указано')+(wishes?' · Пожелания: '+wishes:'')+'. Это демонстрация — данные пока не отправлены в ресторан.';
+    result.classList.add('show');
+    result.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+})();
+</script>
 </body>
 </html>
