@@ -887,13 +887,13 @@ html{scroll-padding-top:18px}
 
 
 
-/* Wordmark emphasis: scale the original horizontal logo across the hero and keep it centered responsively. */
+/* Wordmark emphasis: generous centered logo with balanced top and side spacing. */
 .hero-topbar{
   width:100%;
   display:flex;
   justify-content:center;
   align-items:flex-start;
-  padding:clamp(62px,8.5vh,104px) 18px 12px !important;
+  padding:clamp(82px,10vh,116px) 5vw 16px !important;
 }
 .hero-brand{
   display:flex;
@@ -906,7 +906,7 @@ html{scroll-padding-top:18px}
 }
 .hero-brand img{
   display:block;
-  width:min(94vw,1280px) !important;
+  width:min(88vw,1240px) !important;
   max-width:100% !important;
   max-height:none !important;
   height:auto !important;
@@ -915,16 +915,17 @@ html{scroll-padding-top:18px}
   filter:drop-shadow(0 5px 17px rgba(0,0,0,.78));
 }
 @media(max-width:900px){
-  .hero-topbar{padding:clamp(48px,7vh,76px) 14px 10px !important;}
-  .hero-brand img{width:96vw !important;max-width:100% !important;}
+  .hero-topbar{padding:clamp(68px,8.5vh,88px) 6vw 12px !important;}
+  .hero-brand img{width:88vw !important;max-width:100% !important;}
 }
 @media(max-width:700px){
-  .hero-topbar{padding:clamp(42px,6.5vh,64px) 8px 8px !important;}
+  .hero-topbar{padding:clamp(58px,7.5vh,76px) 6vw 10px !important;}
   .hero-brand{width:100% !important;}
-  .hero-brand img{width:96vw !important;max-height:none !important;}
+  .hero-brand img{width:88vw !important;max-width:100% !important;max-height:none !important;}
 }
 @media(max-width:380px){
-  .hero-brand img{width:96vw !important;}
+  .hero-topbar{padding-top:58px !important;}
+  .hero-brand img{width:86vw !important;}
 }
 
 </style>
