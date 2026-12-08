@@ -465,10 +465,48 @@
       .header-phone { display: none; }
       .hero { min-height: 555px; }
       .hero h1 { font-size: 42px; }
-      .form-grid { column-gap: 6px; }
+      .form-grid { column-gap: 10px; }
       .field input, .field select { font-size: 11px; }
       .aside-contact { align-items: flex-start; flex-direction: column; }
       .aside-open { text-align: left; }
+    }
+
+    /* Keep the four compact booking fields in a clean two-column grid on phones. */
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 10px;
+        row-gap: 14px;
+        align-items: start;
+      }
+      .form-grid > .field:not(.full) {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .time-field {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+      }
+      #booking-date,
+      #booking-time,
+      #booking-guests,
+      #booking-name,
+      #booking-phone {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      #booking-time {
+        padding-left: 7px;
+        padding-right: 7px;
+        -webkit-appearance: none;
+        appearance: none;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
