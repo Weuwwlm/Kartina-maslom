@@ -473,22 +473,26 @@
 
     /* Keep the four compact booking fields in a clean two-column grid on phones. */
     @media (max-width: 680px) {
+      /* Keep date and time as two genuinely separate, equal-width grid cells on iOS. */
       .form-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 10px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 12px;
         row-gap: 14px;
         align-items: start;
       }
-      .form-grid > .field:not(.full) {
-        width: 100%;
+      .form-grid > .field:not(.full),
+      .form-grid > .field.full {
         min-width: 0;
         max-width: 100%;
       }
+      .form-grid > .field:not(.full) { width: 100%; }
       .time-field {
         display: block;
         width: 100%;
         min-width: 0;
         max-width: 100%;
+        overflow: hidden;
       }
       #booking-date,
       #booking-time,
@@ -496,16 +500,30 @@
       #booking-name,
       #booking-phone {
         display: block;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        box-sizing: border-box;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-inline-size: 0 !important;
+        box-sizing: border-box !important;
       }
+      #booking-date,
       #booking-time {
         padding-left: 7px;
         padding-right: 7px;
         -webkit-appearance: none;
         appearance: none;
+      }
+      #booking-date::-webkit-date-and-time-value,
+      #booking-time::-webkit-date-and-time-value {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        text-align: left;
+      }
+      #booking-time::-webkit-calendar-picker-indicator,
+      #booking-date::-webkit-calendar-picker-indicator {
+        margin: 0;
+        padding: 0;
       }
     }
     @media (prefers-reduced-motion: reduce) {
