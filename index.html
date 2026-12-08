@@ -507,6 +507,159 @@ body{padding-top:var(--fixed-header-height)}
   .js-motion .form-card.reveal .form-content > *:nth-child(10){transition-delay:.53s}
 }
 
+
+
+/* Form alignment fix: identical responsive columns, native-safe date field and unified extras checkboxes. */
+.form-content,
+.form-card,
+.booking-layout,
+.grid,
+.field{min-width:0;max-width:100%;}
+.grid{
+  display:grid;
+  width:100%;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:16px;
+  row-gap:15px;
+  align-items:start;
+}
+.grid > .field{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  grid-column:auto;
+}
+.grid > .field.full{grid-column:1 / -1;}
+.grid > .field > input,
+.grid > .field > select,
+.grid > .field > textarea{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+#event-date,
+#event-time,
+#event-guests,
+#event-space,
+#guest-name,
+#guest-phone,
+#guest-email{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+#event-date{
+  -webkit-appearance:none;
+  appearance:none;
+  padding-left:8px;
+  padding-right:6px;
+  font-size:12px;
+}
+#event-date::-webkit-date-and-time-value{
+  width:100%;
+  margin:0;
+  padding:0;
+  text-align:left;
+}
+#event-date::-webkit-calendar-picker-indicator{margin:0;padding:0;}
+#event-time{
+  -webkit-appearance:none;
+  appearance:none;
+  padding-left:9px;
+  padding-right:27px;
+  font-size:12px;
+}
+
+/* Every additional facility uses the same square checkbox and alignment. */
+.choice-row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  width:100%;
+  max-width:100%;
+}
+.choice-row .choice{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:42px;
+  margin:0;
+  padding:9px 11px;
+  line-height:1.35;
+  white-space:normal;
+}
+.choice-row .choice input[type="checkbox"]{
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  position:relative;
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 16px;
+  box-sizing:border-box;
+  width:16px !important;
+  height:16px !important;
+  min-width:16px;
+  min-height:16px !important;
+  max-width:16px;
+  margin:0;
+  padding:0 !important;
+  border:1px solid #a99a8e;
+  border-radius:2px;
+  background:#fffefa;
+  box-shadow:none;
+  cursor:pointer;
+}
+.choice-row .choice input[type="checkbox"]:checked{
+  border-color:var(--red);
+  background-color:var(--red);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.7 9 10 3' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:11px 11px;
+}
+.choice-row .choice input[type="checkbox"]:focus-visible{
+  outline:2px solid rgba(138,10,40,.35);
+  outline-offset:2px;
+}
+.choice-row .choice:has(input:checked){
+  border-color:#bd9a9d;
+  background:#faf3f3;
+  color:var(--red);
+}
+
+@media(max-width:640px){
+  .form-content{min-width:0;width:100%;}
+  .grid{
+    width:100%;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:10px;
+    row-gap:13px;
+  }
+  .grid > .field,
+  .grid > .field.full{grid-column:auto;min-width:0;width:100%;}
+  .grid > .field.full{grid-column:1 / -1;}
+  #event-date,#event-time,#event-guests,#event-space,#guest-name,#guest-phone,#guest-email{
+    width:100%;min-width:0;max-width:100%;
+  }
+  #event-date,#event-time{font-size:11px;padding-left:6px;padding-right:22px;}
+  .choice-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+  .choice-row .choice{min-height:42px;padding:8px 9px;font-size:10px;}
+}
+@media(max-width:370px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;}
+  .grid > .field.full{grid-column:1 / -1;}
+  #event-date,#event-time{font-size:10px;padding-left:5px;padding-right:18px;}
+  .choice-row{grid-template-columns:minmax(0,1fr);}
+  .choice-row .choice{font-size:10px;}
+}
+
 </style>
 </head>
 <body>
@@ -563,7 +716,7 @@ body{padding-top:var(--fixed-header-height)}
           <div class="form-section">Детали события</div>
           <div class="grid">
             <div class="field"><label for="event-date">Предполагаемая дата <span class="req">*</span></label><input id="event-date" name="event-date" type="date" required></div>
-            <div class="field"><label for="event-time">Время начала</label><input id="event-time" name="event-time" type="time" step="1800"></div>
+            <div class="field"><label for="event-time">Время начала</label><select id="event-time" name="event-time" aria-label="Время начала"><option value="" selected>Выберите время</option></select></div>
             <div class="field"><label for="event-guests">Количество гостей <span class="req">*</span></label><input id="event-guests" name="event-guests" type="number" min="1" max="70" step="1" value="30" required></div>
             <div class="field"><label for="event-space">Желаемая площадка</label><select id="event-space" name="event-space" aria-label="Желаемая площадка"><option value="Банкетный зал">Банкетный зал</option><option value="Летняя веранда">Летняя веранда</option><option value="Пока не определились">Пока не определились</option></select></div>
             <div class="field full"><label>Дополнительные возможности</label><div class="choice-row"><label class="choice"><input type="checkbox" name="extra" value="Проектор"> Проектор</label><label class="choice"><input type="checkbox" name="extra" value="Профессиональный звук"> Профессиональный звук</label><label class="choice"><input type="checkbox" name="extra" value="Летняя веранда"> Летняя веранда</label></div><p class="form-note">Отметьте то, что может понадобиться для вашего мероприятия</p></div>
@@ -632,6 +785,13 @@ body{padding-top:var(--fixed-header-height)}
   const date=document.getElementById('event-date');
   const now=new Date();
   date.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const timeSelect=document.getElementById('event-time');
+  for(let minutes=0;minutes<24*60;minutes+=30){
+    const hour=String(Math.floor(minutes/60)).padStart(2,'0');
+    const minute=String(minutes%60).padStart(2,'0');
+    const value=hour+':'+minute;
+    timeSelect.add(new Option(value,value));
+  }
   const form=document.getElementById('event-form');
   const phone=document.getElementById('guest-phone');
   const guests=document.getElementById('event-guests');
@@ -647,6 +807,10 @@ body{padding-top:var(--fixed-header-height)}
     const name=document.getElementById('guest-name').value.trim();
     const phoneValue=phone.value.trim();
     const count=Number(guests.value);
+    const selectedTime=document.getElementById('event-time').value;
+    if(selectedTime && !/^(?:[01]\d|2[0-3]):(?:00|30)$/.test(selectedTime)){
+      alert('Выберите время с шагом 30 минут.');return;
+    }
     if(!kind){alert('Пожалуйста, выберите формат мероприятия.');return;}
     if(!date.value||!name||!phoneValue){alert('Пожалуйста, заполните дату, имя и номер телефона.');return;}
     if(!Number.isInteger(count)||count<1||count>70){alert('Укажите количество гостей от 1 до 70.');return;}
