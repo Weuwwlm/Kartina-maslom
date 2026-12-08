@@ -509,6 +509,10 @@ body{padding-top:var(--fixed-header-height)}
 
 
 
+
+#event-time:disabled{background:#f2eee7;color:#9b9288;cursor:not-allowed;opacity:1;}
+#hours-hint{min-height:1.5em;margin-top:7px;}
+
 /* Form alignment fix: identical responsive columns, native-safe date field and unified extras checkboxes. */
 .form-content,
 .form-card,
@@ -716,7 +720,7 @@ body{padding-top:var(--fixed-header-height)}
           <div class="form-section">Детали события</div>
           <div class="grid">
             <div class="field"><label for="event-date">Предполагаемая дата <span class="req">*</span></label><input id="event-date" name="event-date" type="date" required></div>
-            <div class="field"><label for="event-time">Время начала</label><select id="event-time" name="event-time" aria-label="Время начала"><option value="" selected>Выберите время</option></select></div>
+            <div class="field"><label for="event-time">Время начала</label><select id="event-time" name="event-time" aria-label="Время начала" disabled><option value="" selected>Сначала выберите дату</option></select><p class="form-note" id="hours-hint">Выберите дату — доступное время появится здесь.</p></div>
             <div class="field"><label for="event-guests">Количество гостей <span class="req">*</span></label><input id="event-guests" name="event-guests" type="number" min="1" max="70" step="1" value="30" required></div>
             <div class="field"><label for="event-space">Желаемая площадка</label><select id="event-space" name="event-space" aria-label="Желаемая площадка"><option value="Банкетный зал">Банкетный зал</option><option value="Летняя веранда">Летняя веранда</option><option value="Пока не определились">Пока не определились</option></select></div>
             <div class="field full"><label>Дополнительные возможности</label><div class="choice-row"><label class="choice"><input type="checkbox" name="extra" value="Проектор"> Проектор</label><label class="choice"><input type="checkbox" name="extra" value="Профессиональный звук"> Профессиональный звук</label><label class="choice"><input type="checkbox" name="extra" value="Летняя веранда"> Летняя веранда</label></div><p class="form-note">Отметьте то, что может понадобиться для вашего мероприятия</p></div>
@@ -786,12 +790,50 @@ body{padding-top:var(--fixed-header-height)}
   const now=new Date();
   date.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
   const timeSelect=document.getElementById('event-time');
-  for(let minutes=0;minutes<24*60;minutes+=30){
-    const hour=String(Math.floor(minutes/60)).padStart(2,'0');
-    const minute=String(minutes%60).padStart(2,'0');
-    const value=hour+':'+minute;
-    timeSelect.add(new Option(value,value));
-  }
+  const hoursHint=document.getElementById('hours-hint');
+
+  const formatTime=minutes=>String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
+  const addTimeGroup=(label,start,end)=>{
+    const group=document.createElement('optgroup');
+    group.label=label;
+    for(let minutes=start;minutes<=end;minutes+=30){
+      const value=formatTime(minutes);
+      group.appendChild(new Option(value,value));
+    }
+    timeSelect.appendChild(group);
+  };
+  const updateAvailableTimes=()=>{
+    const dateValue=date.value;
+    timeSelect.replaceChildren();
+    if(!dateValue){
+      timeSelect.add(new Option('Сначала выберите дату',''));
+      timeSelect.disabled=true;
+      hoursHint.textContent='Выберите дату — доступное время появится здесь.';
+      return;
+    }
+
+    // Parse the chosen calendar date in local time to avoid UTC weekday shifts.
+    const chosenDate=new Date(dateValue+'T00:00:00');
+    const weekday=chosenDate.getDay(); // 0 = Sunday, 6 = Saturday
+    const isWeekend=weekday===0||weekday===6;
+    const openingMinutes=isWeekend?10*60:13*60;
+    const closingLastSlot=23*60+30; // restaurant closes at 00:00
+
+    timeSelect.add(new Option('Выберите время',''));
+    if(isWeekend){
+      // The late-breakfast window is shown as its own group on weekends.
+      addTimeGroup('Поздние завтраки · 10:00–16:00',10*60,16*60);
+      addTimeGroup('Дневное и вечернее время',16*60+30,closingLastSlot);
+      hoursHint.textContent='В субботу и воскресенье ресторан открыт с 10:00 до 00:00. Поздние завтраки проходят с 10:00 до 16:00.';
+    }else{
+      addTimeGroup('Время посещения · 13:00–00:00',openingMinutes,closingLastSlot);
+      hoursHint.textContent='С понедельника по пятницу ресторан открыт с 13:00 до 00:00.';
+    }
+    timeSelect.disabled=false;
+  };
+  date.addEventListener('change',updateAvailableTimes);
+  updateAvailableTimes();
+
   const form=document.getElementById('event-form');
   const phone=document.getElementById('guest-phone');
   const guests=document.getElementById('event-guests');
@@ -807,13 +849,23 @@ body{padding-top:var(--fixed-header-height)}
     const name=document.getElementById('guest-name').value.trim();
     const phoneValue=phone.value.trim();
     const count=Number(guests.value);
-    const selectedTime=document.getElementById('event-time').value;
-    if(selectedTime && !/^(?:[01]\d|2[0-3]):(?:00|30)$/.test(selectedTime)){
-      alert('Выберите время с шагом 30 минут.');return;
-    }
+    const selectedTime=timeSelect.value;
     if(!kind){alert('Пожалуйста, выберите формат мероприятия.');return;}
     if(!date.value||!name||!phoneValue){alert('Пожалуйста, заполните дату, имя и номер телефона.');return;}
     if(!Number.isInteger(count)||count<1||count>70){alert('Укажите количество гостей от 1 до 70.');return;}
+    if(selectedTime){
+      const selectedDate=new Date(date.value+'T00:00:00');
+      const day=selectedDate.getDay();
+      const earliest=(day===0||day===6)?10*60:13*60;
+      const [hour,minute]=selectedTime.split(':').map(Number);
+      const selectedMinutes=hour*60+minute;
+      if(!Number.isFinite(selectedMinutes)||selectedMinutes<earliest||selectedMinutes>=24*60||selectedMinutes%30!==0){
+        alert(day===0||day===6
+          ? 'Для выбранного выходного дня доступно время с 10:00 до 23:30 с шагом 30 минут.'
+          : 'Для выбранного буднего дня доступно время с 13:00 до 23:30 с шагом 30 минут.');
+        return;
+      }
+    }
     const extras=[...form.querySelectorAll('input[name="extra"]:checked')].map(x=>x.value);
     const time=document.getElementById('event-time').value||'Время не указано';
     const space=document.getElementById('event-space').value;
