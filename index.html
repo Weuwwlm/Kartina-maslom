@@ -833,6 +833,71 @@ html{scroll-padding-top:124px}
   }
 }
 
+
+
+/* Mobile form safety: every booking category uses one equal-width field column. */
+@media (max-width: 600px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .booking-card,
+  #bookingForm,
+  .dynamic-panel,
+  .form-grid,
+  .form-grid > .field,
+  .field {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .form-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    column-gap: 0 !important;
+    row-gap: 13px !important;
+    width: 100%;
+  }
+
+  .form-grid > .field,
+  .form-grid > .field.full,
+  .form-grid > .field.event-title-field {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .form-grid input,
+  .form-grid select,
+  .form-grid textarea,
+  .field input,
+  .field select,
+  .field textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .form-label {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .form-bottom,
+  .consent,
+  .form-submit {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .form-submit {
+    width: 100%;
+  }
+}
+
 </style>
 </head>
 <body>
