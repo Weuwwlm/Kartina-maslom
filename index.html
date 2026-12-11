@@ -3,624 +3,1199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#302d29">
-<title>Hollywood — бронирование</title>
+<meta name="theme-color" content="#F7F5F0">
+<title>Дом Гринберга — бронирование</title>
+<meta name="description" content="Заявка на бронирование столика, банкетного зала или мероприятия в Доме Гринберга, Самара.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
-
 :root{
-  --bg:#e7e1d7;
-  --surface:#f7f4ee;
-  --surface-2:#eee8de;
-  --ink:#302d29;
-  --muted:#625c54;
-  --gold:#a18b62;
-  --gold-light:#e4d3ad;
-  --line:rgba(78,68,54,.22);
-  --dark:#282521;
-  --serif:Georgia,"Times New Roman",serif;
-  --sans:Roboto,Arial,Helvetica,sans-serif;
+  --paper:#F7F5F0;
+  --paper-2:#F4F1E9;
+  --card:#FCFBF7;
+  --ink:#3A3A3A;
+  --muted:#707068;
+  --gold:#758A6B;
+  --gold-dark:#586B50;
+  --line:rgba(58,58,58,.16);
+  --green:#65795C;
+  --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
+  --body-serif:'PT Serif', Georgia, serif;
+  --sans:'Montserrat', Arial, sans-serif;
+  --shadow:0 24px 70px rgba(45,52,40,.10);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:145px}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--sans);line-height:1.6;
-}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body-serif);font-size:14px;line-height:1.65}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
-.wrap{width:min(1160px,calc(100% - 56px));margin:0 auto}
-
-/* Header and navigation */
-.site-header{
-  position:fixed;top:0;left:0;right:0;z-index:100;color:#fff;
-  background:rgba(48,46,42,.58);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(255,255,255,.32);
-  transition:background .28s ease,box-shadow .28s ease;
-}
-.site-header.scrolled{background:rgba(43,41,37,.94);box-shadow:0 8px 26px rgba(0,0,0,.18)}
-.header-top{
-  height:88px;display:grid;grid-template-columns:1fr 1fr 1fr;
-  align-items:center;width:min(1160px,calc(100% - 56px));margin:auto;
-}
-.burger{
-  width:46px;height:46px;border:0;background:transparent;padding:10px 7px;
-  display:flex;flex-direction:column;justify-content:center;gap:6px;cursor:pointer;
-}
-.burger span{display:block;width:29px;height:1.5px;background:#fff;transition:transform .28s,opacity .2s}
-.site-header.open .burger span:first-child{transform:translateY(7.5px) rotate(45deg)}
-.site-header.open .burger span:nth-child(2){opacity:0}
-.site-header.open .burger span:last-child{transform:translateY(-7.5px) rotate(-45deg)}
-.header-logo{justify-self:center;display:flex;align-items:center;justify-content:center;width:190px;max-width:100%}
-.header-logo img{display:block;width:100%;height:auto;max-height:62px;object-fit:contain;filter:brightness(1.25);opacity:.98}
-.header-phone{justify-self:end;width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:#fff}
-.header-phone svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.main-nav{
-  min-height:46px;display:flex;justify-content:center;align-items:center;gap:42px;
-  border-top:1px solid rgba(255,255,255,.3);padding:0 20px;
-}
-.main-nav a{font-size:11px;font-weight:500;letter-spacing:.11em;color:#fff;white-space:nowrap;transition:color .2s}
-.main-nav a:hover{color:var(--gold-light)}
-
-/* Hero */
-.hero{
-  min-height:740px;padding-top:145px;position:relative;display:flex;align-items:center;
-  overflow:hidden;background:#39332c;
-}
-.hero:before{
-  content:"";position:absolute;inset:0;
-  background:
-    linear-gradient(90deg,rgba(17,16,15,.84) 0%,rgba(17,16,15,.63) 45%,rgba(17,16,15,.18) 100%),
-    url("https://igfamily.ru/wp-content/uploads/2025/06/hollywood-1.webp") center 48%/cover no-repeat;
-  transform:scale(1.01);
-}
-.hero:after{
-  content:"";position:absolute;inset:auto 0 0;height:175px;
-  background:linear-gradient(transparent,rgba(31,29,26,.42));
-  pointer-events:none;
-}
-.hero-content{position:relative;z-index:1;padding:80px 0 120px;max-width:700px}
-.eyebrow{
-  margin:0 0 19px;color:#f1e7d4;font-size:11px;
-  letter-spacing:.22em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.55);
-}
-h1,h2,h3{font-family:var(--serif);font-weight:400}
-h1{
-  max-width:700px;margin:0 0 25px;color:#fff;
-  font-size:clamp(54px,7vw,88px);line-height:.98;letter-spacing:-.035em;
-  text-shadow:0 3px 22px rgba(0,0,0,.45);
-}
-.hero-copy{
-  max-width:520px;margin:0 0 32px;color:#fff;font-size:16px;line-height:1.75;
-  text-shadow:0 2px 12px rgba(0,0,0,.65);
-}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{
-  min-height:52px;padding:0 25px;display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid #6b6255;background:#6b6255;color:#fff;
-  font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
-  transition:background .25s,border-color .25s,transform .25s;
-}
-.btn:hover{background:#4f4941;border-color:#4f4941;transform:translateY(-2px)}
-.btn.outline{background:rgba(20,18,16,.26);color:#fff;border-color:rgba(255,255,255,.8)}
-.btn.outline:hover{border-color:var(--gold-light);color:var(--gold-light);background:rgba(20,18,16,.5)}
-.hero-meta{
-  position:absolute;z-index:2;right:max(28px,calc((100vw - 1160px)/2));bottom:38px;
-  color:#fff;text-align:right;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
-  text-shadow:0 2px 10px rgba(0,0,0,.7);
-}
-.hero-meta strong{display:block;margin-top:3px;color:#f0dfbd;font-size:13px;font-weight:500;letter-spacing:.07em}
-
-/* Sections and restaurant introduction */
-.section{padding:86px 0;background:var(--bg);color:var(--ink)}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px}
-.kicker{margin:0 0 12px;color:#89744e;font-size:10px;letter-spacing:.23em;text-transform:uppercase}
-h2{margin:0;color:#302d29;font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:-.025em}
-.section-head p{max-width:440px;margin:0;color:#5d5750;font-size:14px;line-height:1.75}
-.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.intro-image{
-  position:relative;min-height:410px;overflow:hidden;
-  background:url("https://igfamily.ru/wp-content/uploads/2025/06/hollywood-2.webp") 50% center/cover no-repeat;
-  box-shadow:0 18px 42px rgba(48,42,34,.16);
-}
-.intro-image:after{
-  content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.72);
-  pointer-events:none;
-}
-.intro-text{padding:10px 0}
-.intro-text p:not(.kicker){max-width:530px;margin:18px 0 0;color:#514c45;font-size:15px;line-height:1.9}
-.feature-line{
-  display:flex;gap:14px;align-items:center;margin-top:28px;color:#806d49;
-  font-size:10px;letter-spacing:.13em;text-transform:uppercase;
-}
-.feature-line:before{content:"";width:48px;height:1px;background:#9e8a65}
-
-/* Booking */
-.booking{background:#ded7cc;border-top:1px solid rgba(70,64,56,.15);border-bottom:1px solid rgba(70,64,56,.15)}
-.booking-card{
-  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
-  border:1px solid #c8c0b4;background:#f9f7f2;
-  box-shadow:0 22px 60px rgba(52,47,40,.14);
-}
-.booking-aside{
-  position:relative;isolation:isolate;overflow:hidden;padding:42px;
-  background:#39332d;color:#fff;border-right:1px solid rgba(255,255,255,.25);
-}
-.booking-aside-photo:before{
-  content:"";position:absolute;z-index:-2;inset:0;
-  background:url("https://igfamily.ru/wp-content/uploads/2025/06/hollywood-3.webp") center/cover no-repeat;
-}
-.booking-aside-photo:after{
-  content:"";position:absolute;z-index:-1;inset:0;
-  background:linear-gradient(180deg,rgba(20,18,16,.62),rgba(20,18,16,.88));
-}
-.booking-aside>*{position:relative;z-index:1}
-.step{
-  display:flex;align-items:center;gap:12px;margin-bottom:34px;
-  color:#ead9b4;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
-}
-.step:before{content:"";width:28px;height:1px;background:#d4c29b}
-.booking-aside h3{margin:0 0 18px;color:#fff;font-size:39px;line-height:1.06}
-.booking-aside p{color:#f3eee7;font-size:13px;line-height:1.8}
-.aside-details{margin-top:42px;padding-top:22px;border-top:1px solid rgba(255,255,255,.34);font-size:12px;color:#f3eee7}
-.aside-details div{margin:12px 0}
-.aside-details b{display:block;color:#f0dfbd;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
-.form-area{padding:42px;background:#f9f7f2}
-.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:28px}
-.mode{
-  border:1px solid #c4bbae;background:#f0ece5;color:#514c45;padding:14px 10px;
-  font-size:10px;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;
-}
-.mode.active{border-color:#76694f;background:#e4ded3;color:#302d29}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;align-items:start}
-.field{min-width:0;width:100%;max-width:100%}
+button{cursor:pointer}
+.wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
+.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;font-weight:600;color:var(--gold-dark)}
+.site-header{position:absolute;z-index:5;left:0;right:0;top:0;color:#fff;border-bottom:1px solid rgba(255,255,255,.32)}
+.header-inner{height:88px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px}
+.header-links{display:flex;align-items:center;gap:26px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.header-links a,.header-contact a{transition:color .2s ease}
+.header-links a:hover,.header-contact a:hover{color:#e8d2aa}
+.brand{text-align:center;line-height:1}
+.brand-name{font-family:var(--serif);font-size:34px;letter-spacing:.18em;font-weight:600}
+.brand-caption{font-size:8px;letter-spacing:.34em;margin-top:8px;text-transform:uppercase;opacity:.88}
+.header-contact{justify-self:end;text-align:right;font-size:12px;letter-spacing:.05em}
+.header-contact small{display:block;font-size:9px;letter-spacing:.17em;text-transform:uppercase;opacity:.8}
+.hero{height:min(790px,94vh);min-height:590px;position:relative;display:flex;align-items:center;overflow:hidden;background:#5b5146}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,25,23,.68) 0%,rgba(31,28,25,.38) 46%,rgba(30,27,24,.08) 100%),linear-gradient(0deg,rgba(37,32,28,.32),transparent 52%),url('https://static.tildacdn.com/tild3038-3236-4466-b161-303837343465/DSC05617.jpg') center 48%/cover no-repeat;transform:scale(1.015)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,var(--paper))}
+.hero-content{position:relative;z-index:1;color:#fff;padding-top:74px;max-width:680px}
+.hero-kicker{display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#ead8ba}
+.hero-kicker::before{content:"";width:42px;height:1px;background:#c5a77a}
+.hero h1{font-family:var(--serif);font-size:clamp(54px,7vw,88px);line-height:.98;font-weight:500;letter-spacing:-.02em;margin:28px 0 20px;max-width:660px}
+.hero p{font-size:13px;letter-spacing:.035em;line-height:1.9;max-width:455px;color:rgba(255,255,255,.88);margin:0}
+.hero-actions{display:flex;align-items:center;gap:24px;margin-top:36px}
+.btn{min-height:52px;padding:0 25px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;text-transform:uppercase;font-size:10px;letter-spacing:.16em;font-weight:700;transition:background .2s,color .2s,border .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn-gold:hover{background:#92764f;border-color:#92764f}
+.btn-outline-light{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.04)}
+.btn-outline-light:hover{background:rgba(255,255,255,.14)}
+.hero-note{font-size:11px;color:rgba(255,255,255,.82);letter-spacing:.05em}
+.booking-section{position:relative;z-index:2;margin-top:-72px;padding-bottom:90px}
+.booking-card{background:var(--card);border:1px solid rgba(168,137,92,.23);box-shadow:var(--shadow);padding:clamp(26px,4vw,54px);max-width:1060px;margin:0 auto}
+.booking-heading{text-align:center;max-width:660px;margin:0 auto 30px}
+.booking-heading .eyebrow{margin-bottom:10px}
+.booking-heading h2,.section-heading h2{font-family:var(--serif);font-size:clamp(38px,4vw,54px);line-height:1.03;font-weight:500;margin:0;color:var(--ink)}
+.booking-heading p{font-size:12px;color:var(--muted);max-width:510px;margin:13px auto 0;line-height:1.8}
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 30px}
+.type-choice{position:relative;text-align:left;background:#f4f0e8;border:1px solid var(--line);padding:17px 18px 16px;min-height:112px;color:var(--ink);transition:border .2s,background .2s,box-shadow .2s}
+.type-choice:hover{border-color:var(--gold)}
+.type-choice[aria-pressed="true"]{background:#efe8db;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.type-choice .type-index{font-family:var(--serif);font-size:16px;color:var(--gold-dark);display:block;margin-bottom:8px}
+.type-choice strong{display:block;font-family:var(--serif);font-size:25px;line-height:1.04;font-weight:600}
+.type-choice small{display:block;font-size:10px;color:var(--muted);margin-top:7px;line-height:1.5}
+.form-divider{height:1px;background:var(--line);margin:26px 0}
+.form-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);display:block;margin-bottom:9px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.field{min-width:0}
 .field.full{grid-column:1/-1}
-label{display:block;margin:0 0 8px;color:#4b4640;font-size:10px;letter-spacing:.09em;text-transform:uppercase}
-input,select,textarea{
-  display:block;width:100%;min-width:0;max-width:100%;height:50px;padding:0 14px;
-  border:1px solid #c9c1b5;border-radius:0;background:#fff;color:#333;outline:none;
-  transition:border .2s,box-shadow .2s;
+input,select,textarea{width:100%;border:1px solid rgba(74,61,48,.22);background:#fffdfa;color:var(--ink);border-radius:0;outline:0;min-height:49px;padding:12px 14px;font-size:12px;transition:border .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(168,137,92,.12)}
+input::placeholder,textarea::placeholder{color:#a49a8e}
+textarea{min-height:88px;resize:vertical}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23746b62' stroke-width='1.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:38px}
+.form-section-title{font-family:var(--serif);font-size:27px;font-weight:600;margin:0 0 17px}
+.hint{font-size:10px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+.dynamic-panel{animation:appear .24s ease}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.capacity-note{border-left:2px solid var(--gold);padding:9px 13px;background:#f3eee5;color:var(--muted);font-size:10px;line-height:1.6;margin-top:14px}
+.form-bottom{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:25px}
+.consent{font-size:9px;color:var(--muted);max-width:490px;line-height:1.6;display:flex;align-items:flex-start;gap:9px}
+.consent input{width:15px;height:15px;min-height:15px;margin:1px 0 0;accent-color:var(--gold);flex:0 0 auto}
+.form-submit{min-width:220px}
+.status-note{font-size:10px;color:var(--muted);text-align:center;margin:15px 0 0}
+.success-panel{display:none;margin-top:22px;padding:22px;background:#edf0e9;border:1px solid rgba(56,75,67,.2)}
+.success-panel.show{display:block;animation:appear .25s ease}
+.success-panel h3{font-family:var(--serif);font-size:29px;font-weight:600;margin:0 0 6px}
+.success-panel p{font-size:11px;color:#5f675f;margin:0 0 14px;max-width:650px}
+.success-actions{display:flex;flex-wrap:wrap;gap:10px}
+.success-actions .btn{min-height:44px;font-size:9px}
+.btn-dark{background:var(--green);color:white;border-color:var(--green)}
+.btn-light{background:transparent;color:var(--green);border-color:rgba(56,75,67,.4)}
+.content-section{padding:10px 0 94px}
+.section-heading{text-align:center;max-width:680px;margin:0 auto 32px}
+.section-heading .eyebrow{margin-bottom:10px}
+.section-heading p{font-size:12px;color:var(--muted);line-height:1.8;margin:13px auto 0;max-width:520px}
+.space-grid{display:grid;grid-template-columns:1.05fr 1.05fr .9fr;gap:18px}
+.space-card{background:#e8e1d6;border:1px solid rgba(72,59,46,.13);min-width:0}
+.space-image{height:225px;overflow:hidden;background:#b9ad9d}
+.space-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
+.space-card:hover .space-image img{transform:scale(1.04)}
+.space-card-body{padding:22px 22px 24px}
+.space-card h3{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1;margin:0 0 8px}
+.space-card .capacity{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dark);font-weight:700}
+.space-card p{font-size:11px;color:var(--muted);line-height:1.7;min-height:58px;margin:13px 0 16px}
+.text-link{display:inline-flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:5px}
+.text-link:hover{color:var(--gold-dark)}
+.third-card{background:var(--green);color:#f6f1e8;display:flex;flex-direction:column;justify-content:space-between;padding:27px 25px;min-height:420px;position:relative;overflow:hidden}
+.third-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 15%,rgba(202,172,127,.23),transparent 37%),linear-gradient(140deg,transparent 45%,rgba(0,0,0,.2));pointer-events:none}
+.third-card>*{position:relative}
+.third-card .eyebrow{color:#d7c19f}
+.third-card h3{font-family:var(--serif);font-size:36px;line-height:1.02;font-weight:500;margin:15px 0 12px}
+.third-card p{font-size:11px;color:rgba(255,255,255,.78);line-height:1.75;margin:0;max-width:240px}
+.third-card .capacity{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#e3ceb0;font-weight:700;margin-top:22px}
+.third-card .text-link{color:#f6f1e8;border-color:#c8aa7b;margin-top:28px;align-self:flex-start}
+.info-strip{background:#e8e1d6;padding:40px 0}
+.info-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.info-copy .eyebrow{margin-bottom:7px}
+.info-copy h2{font-family:var(--serif);font-size:34px;font-weight:500;line-height:1.1;margin:0}
+.info-copy p{font-size:11px;color:var(--muted);margin:8px 0 0}
+.info-contact{text-align:right;white-space:nowrap}
+.info-contact a{font-family:var(--serif);font-size:30px;font-weight:600}
+.info-contact small{display:block;color:var(--muted);font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.footer{background:#282b27;color:#eee8dc;padding:37px 0 30px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.footer-brand{font-family:var(--serif);font-size:28px;letter-spacing:.17em}
+.footer-details{text-align:center;font-size:10px;line-height:1.8;color:rgba(238,232,220,.72)}
+.footer-social{display:flex;gap:18px;font-size:10px;letter-spacing:.08em}
+.footer-social a:hover{color:#d3b88f}
+.disclaimer{font-size:9px;color:rgba(238,232,220,.45);text-align:center;margin:22px auto 0;max-width:850px;line-height:1.6}
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:20;background:rgba(25,22,19,.62);padding:20px;align-items:center;justify-content:center}
+.modal-backdrop.open{display:flex}
+.modal{width:min(520px,100%);background:var(--card);padding:30px;box-shadow:0 20px 70px rgba(0,0,0,.25);position:relative}
+.modal h2{font-family:var(--serif);font-size:38px;font-weight:500;margin:0 0 9px}
+.modal p{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 15px}
+.modal .request-text{background:#f0ebe2;padding:14px;font-size:10px;white-space:pre-wrap;max-height:180px;overflow:auto;color:var(--ink)}
+.modal-close{position:absolute;right:14px;top:12px;border:0;background:transparent;font-size:24px;color:var(--muted);padding:4px 8px}
+.mobile-bottom{display:none}
+@media(max-width:850px){
+ .header-links{gap:15px}.header-links a{font-size:9px}.brand-name{font-size:29px}.hero{height:720px;min-height:620px}.hero::before{background-position:54% center}.space-grid{grid-template-columns:1fr 1fr}.third-card{grid-column:1/-1;min-height:260px}.third-card p{max-width:460px}.footer-inner{flex-wrap:wrap}.footer-details{order:3;flex:0 0 100%;text-align:left}
 }
-input:focus,select:focus,textarea:focus{border-color:#8f7a55;box-shadow:0 0 0 2px rgba(143,122,85,.12)}
-input::placeholder,textarea::placeholder{color:#928a80}
-select{appearance:none;-webkit-appearance:none;background-image:none;padding-right:14px}
-textarea{height:92px;padding:13px 14px;resize:vertical}
-.counter{
-  height:50px;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;
-  overflow:hidden;border:1px solid #c9c1b5;background:#fff;
+@media(max-width:600px){
+ body{font-size:13px}.wrap{width:min(100% - 30px,520px)}.site-header{position:absolute}.header-inner{height:75px;grid-template-columns:1fr auto;gap:12px}.header-links{display:none}.brand{justify-self:start;text-align:left}.brand-name{font-size:27px}.header-contact{font-size:10px}.header-contact small{font-size:8px}.hero{height:670px;min-height:610px;align-items:flex-end;padding-bottom:115px}.hero::before{background:linear-gradient(90deg,rgba(23,22,20,.62),rgba(25,23,21,.24)),linear-gradient(0deg,rgba(25,22,20,.42),transparent 70%),url('https://static.tildacdn.com/tild3038-3236-4466-b161-303837343465/DSC05617.jpg') 56% center/cover no-repeat}.hero-content{padding-top:0;padding-bottom:8px}.hero h1{font-size:57px;margin:19px 0 13px}.hero p{font-size:11px;max-width:350px}.hero-actions{gap:14px;flex-wrap:wrap;margin-top:25px}.hero-actions .btn{min-height:48px;padding:0 17px;font-size:9px}.hero-note{font-size:9px}.hero::after{height:90px}.booking-section{margin-top:-55px;padding-bottom:65px}.booking-card{padding:25px 17px}.booking-heading{margin-bottom:22px}.booking-heading h2{font-size:39px}.booking-heading p{font-size:10px}.type-grid{grid-template-columns:1fr;gap:8px;margin:21px 0 24px}.type-choice{min-height:0;padding:13px 15px 13px 54px}.type-choice .type-index{position:absolute;left:16px;top:17px}.type-choice strong{font-size:23px}.type-choice small{font-size:9px;margin-top:3px}.form-grid{grid-template-columns:1fr;gap:14px}.field.full{grid-column:auto}.form-section-title{font-size:25px}.form-bottom{display:flex;flex-direction:column;align-items:stretch;gap:15px}.form-submit{width:100%}.consent{max-width:none}.content-section{padding:0 0 65px}.section-heading h2{font-size:41px}.section-heading p{font-size:10px}.space-grid{grid-template-columns:1fr}.space-image{height:210px}.space-card p{min-height:0}.third-card{grid-column:auto;min-height:275px}.info-inner{display:block;text-align:center}.info-copy h2{font-size:31px}.info-contact{text-align:center;margin-top:22px}.info-contact a{font-size:28px}.footer{padding-bottom:85px}.footer-inner{display:grid;grid-template-columns:1fr;text-align:center;justify-items:center}.footer-details{order:0;text-align:center}.footer-social{justify-content:center}.footer-brand{font-size:26px}.disclaimer{font-size:8px}.mobile-bottom{display:grid;grid-template-columns:1fr 1fr;position:fixed;z-index:10;bottom:0;left:0;right:0;background:rgba(40,43,39,.97);padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -8px 24px rgba(0,0,0,.12)}.mobile-bottom a{min-height:42px;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.mobile-bottom a:first-child{background:var(--gold);color:#fff}.mobile-bottom a:last-child{border:1px solid rgba(255,255,255,.38);color:#fff}.modal{padding:25px 20px}.modal h2{font-size:34px}
 }
-.counter button{width:100%;min-width:0;border:0;background:#e9e3da;color:#5a5043;font-size:22px;cursor:pointer}
-.counter output{display:flex;align-items:center;justify-content:center;color:#333;font-size:15px}
-.hint{margin-top:7px;color:#777067;font-size:11px}
-.submit{width:100%;margin-top:22px;cursor:pointer}
-.notice{margin:13px 0 0;color:#777067;font-size:10px;line-height:1.6}
-.success{display:none;margin-top:18px;padding:15px;border:1px solid #b9d1b3;background:#edf5e9;color:#325e35;font-size:13px}
-.success.show{display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* Occasion cards — all three photos are different */
-.experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.experience article.experience-card{
-  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
-  justify-content:flex-end;min-height:385px;padding:27px 25px 24px;
-  border:1px solid rgba(130,111,77,.38);background:#292520;color:#fff;
-  box-shadow:0 16px 38px rgba(0,0,0,.13);
-  transition:transform .4s,border-color .35s,box-shadow .35s;
+/* Updated visual identity: ivory, graphite, muted sage and classic serif typography. */
+body{font-family:var(--body-serif);color:var(--ink);background:var(--paper)}
+.site-header{position:absolute;z-index:8;inset:0 0 auto;background:rgba(247,245,240,.96);color:var(--ink);border-bottom:1px solid rgba(58,58,58,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.header-inner{min-height:92px;height:auto;display:grid;grid-template-columns:190px minmax(0,1fr) 154px;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-align:left;min-width:0;color:var(--ink)}
+.brand-mark{width:43px;height:48px;object-fit:contain;display:block;flex:0 0 auto}
+.brand-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;line-height:1}
+.brand-name{font-family:var(--serif);font-size:24px;letter-spacing:.17em;font-weight:600;white-space:nowrap}
+.brand-caption{font-family:var(--sans);font-size:7px;letter-spacing:.18em;margin:0;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.header-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;font-family:var(--sans);font-size:8px;letter-spacing:.075em;text-transform:uppercase;font-weight:600;line-height:1.4}
+.header-links a{position:relative;white-space:nowrap;padding:8px 0;color:#494943}
+.header-links a:hover,.header-links a.is-current{color:var(--gold-dark)}
+.header-links a.is-current::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold)}
+.header-contact{justify-self:end;text-align:right;font-family:var(--sans);font-size:11px;letter-spacing:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.header-phone{font-weight:600;white-space:nowrap;color:var(--ink)}
+.header-book{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 12px;background:var(--gold);color:#fff;font-size:8px;letter-spacing:.12em;font-weight:700;white-space:nowrap;transition:background .2s ease}
+.header-book:hover{background:var(--gold-dark);color:#fff}
+.mobile-nav{display:none;position:relative;justify-self:end;font-family:var(--sans)}
+.mobile-nav summary{list-style:none;display:flex;align-items:center;gap:4px;cursor:pointer;padding:9px 0 9px 8px;color:var(--ink)}
+.mobile-nav summary::-webkit-details-marker{display:none}
+.mobile-nav summary span{display:block;width:17px;height:1px;background:var(--ink);grid-column:1}
+.mobile-nav summary{display:grid;grid-template-columns:18px auto;grid-template-rows:repeat(3,4px);align-items:center;column-gap:7px}
+.mobile-nav summary em{font-style:normal;font-size:8px;letter-spacing:.12em;font-weight:700;grid-column:2;grid-row:1/4}
+.mobile-menu-panel{position:absolute;right:0;top:calc(100% + 13px);width:min(270px,calc(100vw - 30px));padding:12px 18px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px rgba(38,42,34,.16);display:grid;gap:0}
+.mobile-menu-panel a{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.mobile-menu-panel a:last-child{border-bottom:0}
+.hero{padding-top:92px}
+.hero::before{background:linear-gradient(90deg,rgba(24,27,22,.58) 0%,rgba(28,30,26,.32) 48%,rgba(28,30,26,.06) 100%),linear-gradient(0deg,rgba(28,31,25,.32),transparent 52%),url('https://static.tildacdn.com/tild3038-3236-4466-b161-303837343465/DSC05617.jpg') center 48%/cover no-repeat;transform:scale(1.015)}
+.hero::after{background:linear-gradient(transparent,var(--paper))}
+.hero-content{padding-top:95px}
+.hero-kicker{font-family:var(--sans);color:#e4e9dc;letter-spacing:.2em}
+.hero-kicker::before{background:#a9b69f}
+.hero h1{font-family:var(--serif);font-size:clamp(64px,8vw,104px);font-weight:500;letter-spacing:.12em;line-height:1;margin:24px 0 5px}
+.hero-subtitle{font-family:var(--sans);font-size:11px;letter-spacing:.45em;font-weight:500;color:#e3e8dc;margin:0 0 20px 8px}
+.hero p{font-family:var(--body-serif);font-size:14px;line-height:1.85;letter-spacing:0;max-width:470px}
+.btn,.header-book,.form-label,.form-submit,.text-link,.eyebrow,.hero-kicker,.hero-subtitle,.status-note,.capacity,.header-links,.header-contact,.mobile-bottom a{font-family:var(--sans)}
+.btn-gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn-gold:hover{background:var(--gold-dark);border-color:var(--gold-dark)}
+.booking-card{background:var(--card);border-color:rgba(117,138,107,.26)}
+.booking-heading p,.section-heading p,.space-card p,.info-copy p,.modal p{font-family:var(--body-serif);font-size:13px;line-height:1.8}
+.type-choice{background:#f4f3ed}
+.type-choice[aria-pressed="true"]{background:#e9eee5;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+input,select,textarea{font-family:var(--body-serif);background:#fffefa;border-color:rgba(58,58,58,.2)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(117,138,107,.13)}
+input::placeholder,textarea::placeholder{color:#99988f}
+.capacity-note{border-left-color:var(--gold);background:#eef0e9}
+.success-panel{background:#edf1e9;border-color:rgba(101,121,92,.25)}
+.btn-dark{background:var(--green);border-color:var(--green)}
+.btn-light{color:var(--green);border-color:rgba(101,121,92,.5)}
+.space-card{background:var(--paper-2)}
+.third-card{background:var(--green)}
+.third-card::before{background:radial-gradient(circle at 90% 15%,rgba(236,241,227,.18),transparent 37%),linear-gradient(140deg,transparent 45%,rgba(0,0,0,.14))}
+.third-card .eyebrow{color:#e0e8d8}
+.third-card .capacity{color:#e3ebdc}
+.third-card .text-link{border-color:#e0e8d8}
+.info-strip{background:#eceee6}
+.footer{background:#465441;color:#f6f5ee}
+.footer-details{color:rgba(246,245,238,.78)}
+.footer-social a:hover{color:#dce7d3}
+.disclaimer{color:rgba(246,245,238,.58)}
+.mobile-bottom{background:rgba(70,84,65,.98)}
+.mobile-bottom a:first-child{background:var(--gold);color:#fff}
+.modal .request-text{background:#f0f1eb}
+@media(max-width:1120px){
+ .header-inner{grid-template-columns:170px minmax(0,1fr) 145px;gap:12px}
+ .brand-mark{width:38px;height:44px}.brand-name{font-size:21px}
+ .header-links{gap:7px 10px;font-size:7.5px}
 }
-.experience-card:before{
-  content:"";position:absolute;z-index:-2;inset:0;
-  background-size:cover;background-position:center;
-  transition:transform .9s,filter .5s;
+@media(max-width:980px){
+ .header-inner{min-height:82px;grid-template-columns:1fr auto auto;gap:16px}
+ .header-links{display:none}
+ .mobile-nav{display:block}
+ .header-contact{grid-column:2;grid-row:1}
+ .mobile-nav{grid-column:3;grid-row:1}
+ .brand{grid-column:1;grid-row:1}
 }
-.experience-card:after{
-  content:"";position:absolute;z-index:-1;inset:0;
-  background:linear-gradient(180deg,rgba(14,13,12,.18) 0%,rgba(14,13,12,.42) 35%,rgba(14,13,12,.94) 100%);
+@media(max-width:600px){
+ .site-header{position:absolute}
+ .header-inner{min-height:72px;height:auto;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;width:calc(100% - 28px)}
+ .brand-mark{width:31px;height:37px}
+ .brand-name{font-size:18px;letter-spacing:.13em}
+ .brand-caption{font-size:6px;letter-spacing:.1em}
+ .header-contact{font-size:9px;gap:0}
+ .header-phone{font-size:9px}
+ .header-book{display:none}
+ .mobile-nav summary{padding:9px 0 9px 3px}
+ .mobile-nav summary em{font-size:7px}
+ .hero{padding-top:72px}
+ .hero::before{background:linear-gradient(90deg,rgba(23,25,22,.62),rgba(25,28,23,.24)),linear-gradient(0deg,rgba(25,28,23,.42),transparent 70%),url('https://static.tildacdn.com/tild3038-3236-4466-b161-303837343465/DSC05617.jpg') 56% center/cover no-repeat}
+ .hero-content{padding-top:0}
+ .hero h1{font-size:clamp(43px,12vw,59px);letter-spacing:.075em;margin:16px 0 4px;white-space:nowrap}
+ .hero-subtitle{font-size:9px;letter-spacing:.4em;margin:0 0 14px 5px}
+ .hero p{font-size:12px;line-height:1.75}
+ .hero-kicker{font-size:8px;letter-spacing:.16em}
+ .mobile-bottom{background:rgba(70,84,65,.98)}
 }
-.experience-card.exp-dinner:before{background-image:url("https://igfamily.ru/wp-content/uploads/2025/06/hollywood-4.webp")}
-.experience-card.exp-private:before{background-image:url("https://igfamily.ru/wp-content/uploads/2025/06/hollywood-5.webp")}
-.experience-card.exp-business:before{background-image:url("https://igfamily.ru/wp-content/uploads/2025/06/hollywood-6.webp")}
-.experience-card.exp-business{grid-column:1/-1;min-height:310px}
-.experience-card.exp-business>*{max-width:560px}
-.experience article.experience-card:hover{
-  transform:translateY(-6px);border-color:#b9a477;box-shadow:0 24px 48px rgba(0,0,0,.2)
-}
-.experience-card:hover:before{transform:scale(1.055);filter:saturate(1.08)}
-.experience-card span,.experience-card h3,.experience-card p,.experience-card a{position:relative;z-index:1;color:#fff}
-.experience-card span{display:inline-flex;align-items:center;gap:10px;color:#f0dfbd;font-size:10px;letter-spacing:.2em}
-.experience-card span:before{content:"";width:24px;height:1px;background:#d0bb91}
-.experience-card h3{margin:18px 0 10px;color:#fff;font-size:clamp(23px,2.2vw,31px);line-height:1.12;text-shadow:0 2px 8px rgba(0,0,0,.35)}
-.experience-card p{margin:0 0 19px;color:#fff;font-size:13px;line-height:1.65;text-shadow:0 1px 5px rgba(0,0,0,.55)}
-.experience-card a{
-  display:flex;justify-content:space-between;align-items:center;padding-top:13px;
-  border-top:1px solid rgba(255,255,255,.48);color:#f0dfbd;
-  font-size:10px;letter-spacing:.13em;text-transform:uppercase;
-}
-.experience-card a b{font-size:19px;font-weight:400;transition:transform .25s}
-.experience-card a:hover b{transform:translate(3px,-3px)}
-#experience{overflow:hidden}
-#experience .section-head{margin-bottom:30px}
 
-/* Footer: practical restaurant contacts and social links */
+
+
+/* Compact, responsive booking layout and table-plan interaction. */
+.site-header{background:rgba(247,245,240,.97);border-bottom:1px solid rgba(58,58,58,.12)}
+.header-inner{min-height:112px;height:auto;padding:12px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:8px 18px}
+.brand{grid-column:2;grid-row:1;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.brand-mark{width:44px;height:46px}
+.brand-copy{align-items:center;gap:4px}
+.brand-name{font-family:var(--serif);font-size:29px;letter-spacing:.2em}
+.brand-caption{font-size:7px;letter-spacing:.22em}
+.header-links{grid-column:1/-1;grid-row:2;display:flex;justify-content:center;gap:7px 17px;font-size:8px}
+.header-contact{grid-column:3;grid-row:1;justify-self:end;align-self:center}
+.mobile-nav{display:none}
+.hero{padding-top:112px}
+.hero-content{padding-top:64px}
+.space-grid{align-items:stretch}
+.third-card{padding:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;background:var(--green)}
+.third-card-image{height:225px;overflow:hidden;background:var(--paper-2);display:flex;align-items:center;justify-content:center}
+.third-card-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center}
+.third-card-content{padding:25px 25px 26px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.third-card-content h3{margin:12px 0 10px}
+.third-card-content p{margin:0 0 14px}
+.third-card-content .text-link{margin-top:auto}
+.table-map-card{border:1px solid rgba(117,138,107,.24);background:#f8f7f1;padding:17px}
+.table-map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.table-map-heading h4{font-family:var(--serif);font-size:25px;line-height:1.1;font-weight:600;margin:5px 0 0;color:var(--ink)}
+.table-selected{background:#e8eee4;color:#53664b;border:1px solid rgba(117,138,107,.28);padding:7px 10px;font:600 9px var(--sans);letter-spacing:.03em;white-space:nowrap}
+.table-map-intro{font:11px var(--body-serif);color:var(--muted);margin:9px 0 13px}
+.table-plan{position:relative;width:100%;overflow:hidden;aspect-ratio:2/1;background:#e6e2d9;border:1px solid rgba(58,58,58,.12);isolation:isolate}
+.table-plan>img{display:block;width:100%;height:100%;object-fit:cover}
+.seat-pin{position:absolute;z-index:2;transform:translate(-50%,-50%);width:clamp(25px,3.1vw,34px);height:clamp(25px,3.1vw,34px);padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.92);background:rgba(76,99,68,.93);color:#fff;font:700 9px var(--sans);box-shadow:0 2px 9px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.seat-pin:hover{transform:translate(-50%,-50%) scale(1.13);background:#4d6245}
+.seat-pin[aria-pressed="true"]{background:#b18b55;box-shadow:0 0 0 3px rgba(255,255,255,.92),0 0 0 5px rgba(177,139,85,.5);transform:translate(-50%,-50%) scale(1.08)}
+.table-map-footer{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:center;gap:12px;margin-top:12px}
+.table-select-label{font:700 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.table-map-footer select{min-height:42px}
+.table-map-card .hint{margin:9px 0 0}
+.footer{background:#fff;color:var(--ink);border-top:1px solid rgba(58,58,58,.12);padding:32px 0 24px}
+.footer-inner{align-items:center}
+.footer-brand-lockup{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.footer-brand-lockup img{width:42px;height:48px;object-fit:contain}
+.footer-brand-lockup span{display:flex;flex-direction:column;gap:5px}
+.footer-brand-lockup strong{font:600 22px var(--serif);letter-spacing:.16em}
+.footer-brand-lockup small{font:7px var(--sans);letter-spacing:.16em;color:var(--muted)}
+.footer-details{color:var(--muted);font-family:var(--body-serif)}
+.footer-social{font-family:var(--sans);color:var(--ink)}
+.footer-social a:hover{color:var(--gold-dark)}
+.disclaimer{color:#898980}
+.mobile-bottom{background:rgba(255,255,255,.97);border-top:1px solid rgba(58,58,58,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+.mobile-bottom a:first-child{background:var(--gold);color:#fff}
+.mobile-bottom a:last-child{border:1px solid rgba(117,138,107,.5);color:var(--ink)}
+
+@media(max-width:1120px){
+ .header-inner{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 12px}
+ .header-links{gap:7px 11px;font-size:7.3px}
+ .header-contact{grid-column:3}
+}
+@media(max-width:980px){
+ .header-inner{min-height:88px;padding:9px 0;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr;gap:8px}
+ .brand{grid-column:2;grid-row:1}
+ .header-links{display:none}
+ .header-contact{grid-column:3;grid-row:1}
+ .mobile-nav{display:block;grid-column:1;grid-row:1;justify-self:start}
+ .mobile-nav summary{padding:9px 8px 9px 0}
+ .hero{padding-top:88px}
+}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 28px);max-width:520px}
+ .site-header{position:absolute}
+ .header-inner{width:calc(100% - 28px);min-height:78px;padding:6px 0;grid-template-columns:1fr auto 1fr;gap:5px}
+ .brand{grid-column:2;grid-row:1;gap:1px}
+ .brand-mark{width:32px;height:33px}
+ .brand-name{font-size:20px;letter-spacing:.16em}
+ .brand-caption{font-size:6px;letter-spacing:.13em}
+ .header-contact{grid-column:3;grid-row:1;align-self:center}
+ .header-phone{font-size:8px;white-space:nowrap}
+ .header-book{display:none}
+ .mobile-nav{grid-column:1;grid-row:1}
+ .mobile-nav summary{padding:8px 0;column-gap:5px}
+ .mobile-nav summary em{font-size:7px}
+ .hero{padding-top:78px}
+ .hero-content{padding-top:0}
+ .booking-card{padding:22px 14px}
+ .booking-heading{margin-bottom:18px}
+ .type-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:17px 0 20px}
+ .type-choice{min-height:84px;padding:10px 9px;text-align:center}
+ .type-choice .type-index{position:static;font-size:12px;margin:0 0 4px}
+ .type-choice strong{font-size:18px;line-height:1.1}
+ .type-choice small{font-size:8px;line-height:1.35;margin-top:4px}
+ .type-choice:last-child{grid-column:1/-1;min-height:70px}
+ .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 9px}
+ .field{min-width:0}
+ .field.full{grid-column:1/-1}
+ .form-label{font-size:8px;line-height:1.35;letter-spacing:.08em;margin-bottom:6px;min-height:20px}
+ input,select,textarea{width:100%;min-width:0;min-height:43px;padding:9px 9px;font-size:11px}
+ textarea{min-height:76px}
+ .form-section-title{font-size:22px;margin-bottom:12px}
+ .table-map-card{padding:10px}
+ .table-map-heading{align-items:flex-start;flex-direction:column;gap:7px}
+ .table-map-heading h4{font-size:22px}
+ .table-selected{font-size:8px;padding:5px 8px}
+ .table-map-intro{font-size:10px;line-height:1.5;margin:7px 0 10px}
+ .table-plan{aspect-ratio:2/1}
+ .seat-pin{width:clamp(20px,6vw,26px);height:clamp(20px,6vw,26px);font-size:7px}
+ .table-map-footer{grid-template-columns:1fr;gap:5px;margin-top:9px}
+ .table-map-footer select{min-height:40px}
+ .table-map-card .hint{font-size:9px;line-height:1.45}
+ .form-bottom{display:flex;flex-direction:column;align-items:stretch;gap:11px;margin-top:17px}
+ .consent{font-size:8px;line-height:1.45}
+ .form-submit{width:100%;min-height:46px}
+ .footer{padding:26px 0 24px}
+ .footer-inner{display:grid;grid-template-columns:1fr;text-align:center;justify-items:center;gap:13px}
+ .footer-brand-lockup{justify-content:center}
+ .footer-details{text-align:center;order:2}
+ .footer-social{justify-content:center;order:3}
+ .footer .disclaimer{text-align:center;margin:15px auto 0;max-width:380px}
+ .third-card-image{height:215px}
+ .third-card-content{padding:21px}
+ .mobile-bottom{grid-template-columns:1.25fr 1fr;gap:8px;padding-left:12px;padding-right:12px}
+ .mobile-bottom a{min-width:0;font-size:8px;letter-spacing:.1em;min-height:42px}
+}
+@media(max-width:360px){
+ .header-phone{font-size:7px}
+ .brand-name{font-size:18px}
+ .mobile-nav summary em{font-size:6px}
+ .form-label{font-size:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .booking-card,.space-card,.third-card{animation:softRise .55s both}
+ .space-card:nth-child(2){animation-delay:.08s}.third-card{animation-delay:.16s}
+ .seat-pin{animation:seatPop .25s ease both}
+}
+@keyframes softRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes seatPop{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+
+
+
+/* Table-plan refinement: accurate image ratio, portrait rotation on phones, clear transparent table labels. */
+.table-plan{
+  aspect-ratio:992 / 600;
+  background:#e9e6de;
+  overflow:hidden;
+  touch-action:pan-y;
+}
+.table-plan-content{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.table-plan-content>img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+}
+.seat-pin{
+  width:44px;
+  height:34px;
+  padding:0;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#303a2f;
+  font:700 14px/1 var(--sans);
+  text-shadow:0 1px 2px rgba(255,255,255,.98),0 0 5px rgba(255,255,255,.92);
+  -webkit-tap-highlight-color:transparent;
+}
+.seat-pin:hover{
+  color:#657b5c;
+  background:transparent !important;
+  transform:translate(-50%,-50%) scale(1.12);
+}
+.seat-pin[aria-pressed="true"]{
+  color:#8a693b;
+  background:transparent !important;
+  box-shadow:none !important;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  transform:translate(-50%,-50%) scale(1.08);
+}
+@media(max-width:600px){
+  body{font-size:15px}
+  .booking-heading p,.section-heading p,.space-card p,.info-copy p{font-size:14px;line-height:1.75}
+  .type-choice strong{font-size:19px}
+  .type-choice small{font-size:10px;line-height:1.4}
+  .form-label{font-size:10px;line-height:1.35;letter-spacing:.07em;min-height:18px}
+  input,select,textarea{font-size:14px;min-height:45px;padding:10px}
+  .form-section-title{font-size:24px}
+  .table-map-card{padding:12px}
+  .table-map-heading h4{font-size:24px}
+  .table-selected{font-size:10px}
+  .table-map-intro{font-size:12px;line-height:1.55}
+  .table-plan{
+    width:100%;
+    aspect-ratio:600 / 992;
+    margin:10px auto 0;
+  }
+  .table-plan-content{
+    inset:auto;
+    left:50%;
+    top:50%;
+    width:165.333333%;
+    height:60.483871%;
+    transform:translate(-50%,-50%) rotate(90deg);
+    transform-origin:center center;
+  }
+  .seat-pin{
+    width:44px;
+    height:36px;
+    font-size:14px;
+    transform:translate(-50%,-50%) rotate(-90deg);
+    text-shadow:0 1px 2px rgba(255,255,255,.98),0 0 5px rgba(255,255,255,.96);
+  }
+  .seat-pin:hover{
+    transform:translate(-50%,-50%) rotate(-90deg) scale(1.12);
+  }
+  .seat-pin[aria-pressed="true"]{
+    font-size:15px;
+    transform:translate(-50%,-50%) rotate(-90deg) scale(1.08);
+  }
+  .table-map-footer{grid-template-columns:1fr;gap:6px}
+  .table-select-label{font-size:10px}
+  .table-map-footer select{font-size:14px;min-height:44px}
+  .table-map-card .hint{font-size:11px;line-height:1.5}
+  .consent{font-size:10px;line-height:1.5}
+  .mobile-bottom a{font-size:10px}
+}
+@media(max-width:360px){
+  .form-label{font-size:9px}
+  .seat-pin{width:42px;height:34px;font-size:13px}
+  .seat-pin[aria-pressed="true"]{font-size:14px}
+  input,select,textarea{font-size:13px}
+}
+
+
+
+/* Final refinements: full-width club illustration, sticky header and reliable booking controls. */
+.site-header{
+  position:sticky !important;
+  top:0;
+  z-index:100;
+  box-shadow:0 5px 22px rgba(35,38,31,.07);
+}
+html{scroll-padding-top:124px}
+.hero{padding-top:0 !important}
+
+/* The illustration uses its natural portrait ratio and fills the whole card width. */
+.third-card{
+  background:var(--paper-2) !important;
+  color:var(--ink) !important;
+  border:1px solid rgba(72,59,46,.13);
+}
+.third-card::before{display:none !important}
+.third-card-image{
+  width:100%;
+  height:auto !important;
+  min-height:0;
+  overflow:hidden;
+  background:var(--paper-2);
+  display:block;
+}
+.third-card-image img{
+  display:block;
+  width:100%;
+  height:auto !important;
+  max-width:100%;
+  object-fit:contain !important;
+  object-position:center;
+}
+.third-card-content{
+  background:var(--paper-2);
+  color:var(--ink);
+  padding:22px 22px 24px;
+}
+.third-card-content .eyebrow,.third-card-content .capacity{color:var(--gold-dark) !important}
+.third-card-content h3{font-size:30px;line-height:1.04;color:var(--ink);margin:10px 0 10px}
+.third-card-content p{color:var(--muted) !important;max-width:none;line-height:1.7}
+.third-card-content .text-link{color:var(--ink) !important;border-color:var(--gold) !important}
+
+/* Keep the optional event title aligned with the other fields. */
+.event-title-field{min-width:0;align-self:start}
+.event-title-field .form-label{white-space:nowrap}
+.event-title-field input{min-width:0;font-size:12px}
+#guestEmail{min-width:0}
+
+@media(max-width:600px){
+  .site-header{position:sticky !important}
+  .hero{padding-top:0 !important}
+  .third-card-image{height:auto !important}
+  .third-card-image img{width:100%;height:auto !important;object-fit:contain !important}
+  .third-card-content{padding:21px}
+  .third-card-content h3{font-size:29px}
+  .table-map-card{padding:12px 0}
+  .table-map-heading,.table-map-intro,.table-map-footer,.table-map-card>.hint{margin-left:12px;margin-right:12px}
+  .table-plan{
+    width:calc(100% + 24px);
+    margin:10px 0 0 -12px;
+    aspect-ratio:600 / 992;
+    overflow:hidden;
+  }
+  .table-plan-content{
+    width:165.333333%;
+    height:60.483871%;
+    left:50%;top:50%;
+    transform:translate(-50%,-50%) rotate(90deg);
+    transform-origin:center center;
+  }
+  .seat-pin{
+    width:44px;height:36px;font-size:14px;
+    transform:translate(-50%,-50%) rotate(-90deg);
+    text-shadow:0 1px 2px rgba(255,255,255,.98),0 0 5px rgba(255,255,255,.96);
+  }
+  .seat-pin:hover{transform:translate(-50%,-50%) rotate(-90deg) scale(1.12)}
+  .seat-pin[aria-pressed="true"]{transform:translate(-50%,-50%) rotate(-90deg) scale(1.08)}
+  .event-title-field .form-label{font-size:9px;letter-spacing:.045em;min-height:18px}
+  .event-title-field input{font-size:12px;padding-left:8px;padding-right:8px}
+}
+@media(max-width:360px){
+  .table-plan{width:calc(100% + 20px);margin-left:-10px}
+  .table-map-heading,.table-map-intro,.table-map-footer,.table-map-card>.hint{margin-left:10px;margin-right:10px}
+  .event-title-field .form-label{font-size:8px}
+  .event-title-field input{font-size:11px}
+}
+
+
+
+/* Final correction: compact footer and image-anchored table-number markers. */
 .footer{
-  position:relative;overflow:hidden;padding:58px 0 22px;
-  color:#f3efe7;background:#302d29;border-top:1px solid rgba(193,169,121,.68);
-}
-.footer:before{
-  content:"";position:absolute;top:0;left:50%;width:min(1160px,calc(100% - 56px));height:1px;
-  transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(228,211,173,.72),transparent);
+  padding:15px 0 12px !important;
 }
 .footer-inner{
-  display:grid;grid-template-columns:1.15fr 1fr .8fr;gap:46px;
-  align-items:start;text-align:left;
+  display:grid !important;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px 18px;
 }
-.footer-brand{max-width:330px}
-.footer-brand strong{display:block;color:#fff;font-size:24px;font-weight:400;letter-spacing:.08em}
-.footer-brand .footer-subtitle{margin:4px 0 14px;color:#d9c69e;font-size:10px;letter-spacing:.19em;text-transform:uppercase}
-.footer-brand p:last-of-type{margin:0;color:#c9c1b6;font-size:13px;line-height:1.75}
-.footer-title{margin:5px 0 15px;color:#d9c69e;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
-.footer-contact{color:#e5dfd5;font-size:13px;line-height:1.8}
-.footer-contact address{font-style:normal;margin:0 0 13px}
-.footer-phone{display:inline-block;margin:0 0 8px;color:#fff;font-size:19px;font-weight:500;letter-spacing:.025em}
-.footer-phone:hover,.footer-social:hover,.footer-site:hover{color:#e6d3ac}
-.footer-hours{margin:0;color:#c9c1b6;font-size:12px}
-.footer-socials{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
-.footer-social,.footer-site{
-  display:inline-flex;align-items:center;gap:9px;color:#f3efe7;font-size:13px;
-  transition:color .2s ease;
+.footer-brand-lockup{gap:8px}
+.footer-brand-lockup img{width:34px;height:38px}
+.footer-brand-lockup strong{font-size:18px;letter-spacing:.14em}
+.footer-brand-lockup small{font-size:6px;letter-spacing:.12em}
+.footer-details{font-size:11px;line-height:1.38;text-align:center}
+.footer-social{display:flex;align-items:center;gap:13px;font-size:9px;white-space:nowrap}
+.footer .disclaimer{
+  max-width:1100px;
+  margin:8px auto 0;
+  font-size:8px;
+  line-height:1.35;
 }
-.footer-social span:last-child{color:#d9c69e;font-size:17px;line-height:1}
-.footer-note{margin:15px 0 0;color:#b9b0a3;font-size:11px;line-height:1.6}
-.footer-bottom{
-  display:flex;justify-content:space-between;gap:16px;margin-top:42px;padding-top:16px;
-  border-top:1px solid rgba(255,255,255,.15);color:#aaa196;font-size:10px;letter-spacing:.04em;
-}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
-.reveal.visible{opacity:1;transform:none}
 
-/* Mobile bottom action bar */
-.mobile-dock{display:none}
+/* The map wrapper keeps the source image's exact 992:600 geometry. */
+.table-plan{
+  position:relative;
+  aspect-ratio:992 / 600 !important;
+  overflow:hidden;
+  isolation:isolate;
+  touch-action:pan-y;
+}
+.table-plan-content{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transform:none;
+  transform-origin:center center;
+}
+.table-plan-content > img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+}
+.seat-pin{
+  position:absolute;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:54px;
+  height:42px;
+  padding:0;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#303a2f;
+  font:700 15px/1 var(--sans);
+  text-shadow:0 1px 2px rgba(255,255,255,.98),0 0 5px rgba(255,255,255,.96);
+  transform:translate(-50%,-50%);
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.seat-pin-label{display:inline-block;transform:none;white-space:nowrap}
+.seat-pin:hover{color:#657b5c;background:transparent !important;transform:translate(-50%,-50%)}
+.seat-pin[aria-pressed="true"]{
+  color:#856438;
+  background:transparent !important;
+  box-shadow:none !important;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  transform:translate(-50%,-50%);
+}
 
-@media(max-width:800px){
-  html{scroll-padding-top:118px}
-  .wrap{width:calc(100% - 32px)}
-  .header-top{height:74px;width:calc(100% - 28px)}
-  .header-logo{width:145px}
-  .header-logo img{max-height:50px}
-  .main-nav{
-    display:none;min-height:0;position:absolute;top:100%;left:0;right:0;
-    padding:12px 20px 18px;background:rgba(43,41,37,.98);
-    border-top:1px solid rgba(255,255,255,.24);border-bottom:1px solid rgba(255,255,255,.28);
-    flex-direction:column;gap:0;align-items:stretch;
+@media(max-width:600px){
+  .footer{padding:12px 0 10px !important}
+  .footer-inner{
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand brand" "details social";
+    gap:7px 12px;
+    align-items:center;
   }
-  .site-header.open .main-nav{display:flex;animation:navIn .24s ease both}
-  .main-nav a{padding:13px 8px;border-bottom:1px solid rgba(255,255,255,.13);font-size:11px}
-  .main-nav a:last-child{border-bottom:0}
-  .hero{min-height:680px;padding-top:112px}
-  .hero:before{
-    /* Keep both layers on mobile: the previous rule accidentally dropped the photo. */
-    background-image:
-      linear-gradient(90deg,rgba(17,16,15,.78),rgba(17,16,15,.48) 65%,rgba(17,16,15,.25)),
-      url("https://igfamily.ru/wp-content/uploads/2025/06/hollywood-1.webp");
-    background-size:cover,cover;
-    background-repeat:no-repeat,no-repeat;
-    background-position:center,60% center;
+  .footer-brand-lockup{grid-area:brand;justify-self:center}
+  .footer-brand-lockup img{width:29px;height:32px}
+  .footer-brand-lockup strong{font-size:16px}
+  .footer-brand-lockup small{font-size:5.5px}
+  .footer-details{grid-area:details;text-align:left;justify-self:start;font-size:9px;line-height:1.35}
+  .footer-social{grid-area:social;justify-self:end;gap:10px;font-size:8px}
+  .footer .disclaimer{margin:7px auto 0;max-width:390px;font-size:7px;line-height:1.3;text-align:center}
+
+  /* A portrait viewport contains a landscape wrapper rotated as one unit. */
+  .table-map-card{padding:12px 0 !important}
+  .table-map-heading,.table-map-intro,.table-map-footer,.table-map-card > .hint{
+    margin-left:12px !important;
+    margin-right:12px !important;
   }
-  .hero-content{padding:80px 0 130px}
-  .hero-meta{left:16px;right:auto;bottom:25px;text-align:left}
-  .section{padding:64px 0}
-  .section-head{display:block}
-  .section-head p{margin-top:15px}
-  .intro-grid{grid-template-columns:1fr;gap:26px}
-  .intro-image{min-height:300px;order:2}
-  .booking-card{grid-template-columns:1fr}
-  .booking-aside{border-right:0;border-bottom:1px solid rgba(255,255,255,.3);padding:30px}
-  .booking-aside h3{font-size:34px}
-  .aside-details{margin-top:22px}
-  .form-area{padding:26px 20px}
-  .experience{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .experience article.experience-card{min-height:315px;padding:17px}
-  .experience-card span{font-size:8px;letter-spacing:.11em;gap:6px}
-  .experience-card span:before{width:15px}
-  .experience-card h3{font-size:21px;line-height:1.12;margin:13px 0 8px}
-  .experience-card p{font-size:11px;line-height:1.55;margin-bottom:13px}
-  .experience-card a{font-size:8px;letter-spacing:.08em;padding-top:10px}
-  .experience-card.exp-business{min-height:250px;padding:23px}
-  .experience-card.exp-business h3{font-size:26px}
-  .footer{padding:42px 0 20px}
-  .footer-inner{grid-template-columns:1fr 1fr;gap:28px 30px}
-  .footer-brand{grid-column:1/-1;max-width:520px}
-  .footer-bottom{margin-top:30px}
-  .mobile-dock{
-    position:fixed;z-index:120;left:0;right:0;bottom:0;
-    display:grid;grid-template-columns:1fr 1.22fr 1fr;gap:8px;
-    padding:8px 12px calc(8px + env(safe-area-inset-bottom));
-    background:rgba(38,36,32,.96);border-top:1px solid rgba(255,255,255,.2);
-    box-shadow:0 -8px 28px rgba(0,0,0,.18);
-    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  .table-plan{
+    width:calc(100% + 24px) !important;
+    margin:10px 0 0 -12px !important;
+    aspect-ratio:600 / 992 !important;
+    overflow:hidden;
   }
-  .dock-item{
-    min-width:0;min-height:49px;display:flex;align-items:center;justify-content:center;gap:7px;
-    border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;
-    font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-    cursor:pointer;
+  .table-plan-content{
+    inset:auto !important;
+    left:50% !important;
+    top:50% !important;
+    width:165.333333% !important;
+    height:auto !important;
+    aspect-ratio:992 / 600;
+    transform:translate(-50%,-50%) rotate(90deg) !important;
+    transform-origin:center center !important;
   }
-  .dock-item svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .dock-book{background:#c9b58e;border-color:#c9b58e;color:#29251f}
-  .dock-item:active{transform:translateY(1px)}
-  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .table-plan-content > img{width:100%;height:100%;object-fit:fill}
+  .seat-pin{
+    width:48px;
+    height:38px;
+    font-size:15px;
+    transform:translate(-50%,-50%);
+  }
+  .seat-pin-label{
+    transform:rotate(-90deg);
+    line-height:1;
+  }
+  .seat-pin:hover,.seat-pin[aria-pressed="true"]{
+    transform:translate(-50%,-50%);
+  }
+  .seat-pin[aria-pressed="true"] .seat-pin-label{
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
 }
-@media(max-width:420px){
-  .wrap{width:calc(100% - 24px)}
-  .header-top{height:68px;width:calc(100% - 22px)}
-  .header-logo{width:128px}
-  .header-logo img{max-height:44px}
-  .hero{min-height:620px;padding-top:100px}
-  .hero-content{padding:76px 0 128px}
-  h1{font-size:49px}
-  .hero-copy{font-size:14px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 8px}
-  label{font-size:9px;letter-spacing:.06em}
-  input,select,textarea{height:48px;font-size:12px;padding-left:8px;padding-right:8px}
-  .counter{height:48px;grid-template-columns:38px minmax(0,1fr) 38px}
-  .form-area{padding:22px 13px}
-  .mode{font-size:9px;padding:12px 6px}
-  .experience article.experience-card{min-height:300px;padding:14px}
-  .experience-card span{font-size:7px;letter-spacing:.09em}
-  .experience-card h3{font-size:19px}
-  .experience-card p{font-size:10px;line-height:1.5}
-  .experience-card a{font-size:7px;letter-spacing:.06em}
-  .experience-card.exp-business{min-height:220px;padding:19px}
-  .experience-card.exp-business h3{font-size:23px}
-  .dock-item{font-size:9px;gap:5px}
-  .dock-item svg{width:16px;height:16px}
-  /* Two compact footer rows: brand on top, contacts and socials side by side. */
-  .footer{padding:30px 0 15px}
-  .footer-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px 14px}
-  .footer-brand{grid-column:1/-1;max-width:none}
-  .footer-brand strong{font-size:20px}
-  .footer-brand .footer-subtitle{font-size:8px;letter-spacing:.13em;margin:3px 0 7px}
-  .footer-brand p:last-of-type{font-size:11px;line-height:1.5;max-width:520px}
-  .footer-brand .footer-site{margin-top:7px;font-size:11px}
-  .footer-contact,.footer-socials{min-width:0}
-  .footer-title{font-size:8px;letter-spacing:.1em;margin:3px 0 8px}
-  .footer-contact{font-size:11px;line-height:1.55}
-  .footer-contact address{margin-bottom:8px}
-  .footer-phone{font-size:15px;margin-bottom:4px}
-  .footer-hours{font-size:10px}
-  .footer-socials{gap:7px}
-  .footer-social{font-size:11px;gap:5px}
-  .footer-note{display:none}
-  .footer-bottom{flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:17px;padding-top:11px;font-size:8px}
+@media(max-width:360px){
+  .footer-inner{gap:6px 8px}
+  .footer-details{font-size:8px}
+  .footer-social{font-size:7px;gap:8px}
+  .footer .disclaimer{font-size:6.5px}
+  .seat-pin{width:44px;height:36px;font-size:14px}
 }
-@keyframes navIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none!important}
-  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
-}
+
 </style>
 </head>
 <body>
-<div class="site-header" id="siteHeader">
- <div class="header-top">
-  <button class="burger" id="burgerButton" type="button" aria-label="Открыть меню" aria-expanded="false">
-   <span></span><span></span><span></span>
-  </button>
-  <a class="header-logo" href="#top" aria-label="Hollywood — главная">
-   <img src="https://igfamily.ru/wp-content/uploads/elementor/thumbs/hoolydoow_logo_gray-rllpunglfdjcits8az5p95bj6u9howi9axhuteu6tc.png" alt="Ресторан Hollywood Lounge">
-  </a>
-  <a class="header-phone" href="tel:+78482735035" aria-label="Позвонить в ресторан">
-   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8 9.5 3c.7-.2 1.4.1 1.7.8l1.2 2.8c.2.6.1 1.2-.4 1.6l-1.6 1.3a14.6 14.6 0 0 0 4.1 4.1l1.3-1.6c.4-.5 1-.6 1.6-.4l2.8 1.2c.7.3 1 1 .8 1.7l-.8 2.3c-.3.8-1 1.3-1.9 1.3C10 18.1 5.9 14 5.9 5.7c0-.9.5-1.6 1.3-1.9Z"/></svg>
-  </a>
- </div>
- <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
-  <a href="#about">КОНЦЕПЦИЯ</a>
-  <a href="#about">О РЕСТОРАНЕ</a>
-  <a href="#booking">БАНКЕТЫ</a>
-  <a href="#experience">ГАЛЕРЕЯ</a>
-  <a href="#contacts">КОНТАКТЫ</a>
- </nav>
-</div>
-
-<header class="hero" id="top">
-  <div class="wrap hero-content">
-    <p class="eyebrow">RESTAURANT · LOUNGE BAR · ТОЛЬЯТТИ</p>
-    <h1>Вечер,<br>который хочется<br>продлить</h1>
-    <p class="hero-copy">Авторская кухня, мягкое освещение и атмосфера Lounge Bar. Выберите столик для встречи или расскажите нам о вашем мероприятии.</p>
-    <div class="actions">
-      <a class="btn" href="#booking">Забронировать</a>
-      <a class="btn outline" href="#about">О ресторане</a>
-    </div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Дом Гринберга — главная">
+      <img class="brand-mark" src="https://static.tildacdn.com/tild3631-6635-4638-b762-623239646430/111.svg" alt="" aria-hidden="true">
+      <span class="brand-copy"><span class="brand-name">ГРИНБЕРГ</span><span class="brand-caption">РЕСТОРАННЫЙ ДОМ · САМАРА</span></span>
+    </a>
+    <nav class="header-links" aria-label="Главная навигация">
+      <a href="https://xn--90adbhn4ate.xn--p1ai/vinoteka">Гриль-бар</a>
+      <a class="is-current" href="https://xn--90adbhn4ate.xn--p1ai/secondfloor">Ресторан</a>
+      <a href="https://xn--90adbhn4ate.xn--p1ai/aristokrat">Зал Аристократ</a>
+      <a href="https://xn--90adbhn4ate.xn--p1ai/thirdfloor">Банкетные залы</a>
+      <a href="https://xn--90adbhn4ate.xn--p1ai/nekrasov">Клуб Некрасов</a>
+      <a href="https://xn--90adbhn4ate.xn--p1ai/dessert">Кондитерская</a>
+      <a href="https://xn--90adbhn4ate.xn--p1ai/contacts">Контакты</a>
+      <a href="https://xn--90adbhn4ate.xn--p1ai/events">Афиша</a>
+    </nav>
+    <div class="header-contact"><a class="header-phone" href="tel:+78462192111">+7 (846) 219-21-11</a><a class="header-book" href="#booking">ЗАБРОНИРОВАТЬ</a></div>
+    <details class="mobile-nav">
+      <summary aria-label="Открыть меню"><span></span><span></span><span></span><em>МЕНЮ</em></summary>
+      <nav class="mobile-menu-panel" aria-label="Мобильная навигация">
+        <a href="https://xn--90adbhn4ate.xn--p1ai/vinoteka">Гриль-бар</a>
+        <a href="https://xn--90adbhn4ate.xn--p1ai/secondfloor">Ресторан</a>
+        <a href="https://xn--90adbhn4ate.xn--p1ai/aristokrat">Зал Аристократ</a>
+        <a href="https://xn--90adbhn4ate.xn--p1ai/thirdfloor">Банкетные залы</a>
+        <a href="https://xn--90adbhn4ate.xn--p1ai/nekrasov">Клуб Некрасов</a>
+        <a href="https://xn--90adbhn4ate.xn--p1ai/dessert">Кондитерская</a>
+        <a href="https://xn--90adbhn4ate.xn--p1ai/contacts">Контакты</a>
+        <a href="https://xn--90adbhn4ate.xn--p1ai/events">Афиша</a>
+      </nav>
+    </details>
   </div>
-  <div class="hero-meta">Тольятти · гостиница «Вега»<strong>Ежедневно · 07:00—01:00</strong></div>
 </header>
 
-<main>
-<section class="section" id="about">
- <div class="wrap intro-grid">
-  <div class="intro-image reveal" role="img" aria-label="Атмосфера ресторана Hollywood"></div>
-  <div class="intro-text reveal">
-   <p class="kicker">О ресторане</p>
-   <h2>Пространство гастрономического творчества</h2>
-   <p>Стейки, паста, рыба и морепродукты в авторской подаче бренд-шефа. Мягкое освещение, изысканный интерьер и атмосфера Lounge Bar — для встреч, ужинов и особенных поводов.</p>
-   <div class="feature-line">Ресторан и Lounge Bar</div>
-  </div>
- </div>
-</section>
-
-
-<section class="section booking" id="booking">
- <div class="wrap">
-  <div class="section-head reveal">
-   <div><p class="kicker">Ваш визит в Hollywood</p><h2>Заявка на бронирование</h2></div>
-   <p>Выберите формат визита, укажите удобное время и оставьте контакты. Администратор сможет связаться с вами для подтверждения деталей.</p>
-  </div>
-  <div class="booking-card reveal">
-   <aside class="booking-aside booking-aside-photo">
-    <div class="step">01 / Бронирование</div>
-    <h3>Запланируйте<br>свой вечер</h3>
-    <p>Для обычного визита — столик в ресторане. Для особого повода — заявка на частное или корпоративное мероприятие.</p>
-    <div class="aside-details">
-     <div><b>Адрес</b>Тольятти, ул. Юбилейная, 40<br>Гостиница «Вега», 1 этаж</div>
-     <div><b>Время работы</b>Ежедневно · 07:00—01:00</div>
-     <div><b>Телефон</b><a href="tel:+78482735035">8 8482 73 50 35</a></div>
-    </div>
-   </aside>
-   <div class="form-area">
-    <div class="mode-switch" role="tablist" aria-label="Формат бронирования">
-     <button class="mode active" type="button" data-mode="table">Забронировать столик</button>
-     <button class="mode" type="button" data-mode="event">Мероприятие</button>
-    </div>
-    <form id="bookingForm" novalidate>
-     <div class="grid">
-      <div class="field full" id="eventTypeWrap" hidden>
-       <label for="eventType">Формат мероприятия</label>
-       <select id="eventType">
-        <option value="">Выберите формат</option>
-        <option>Частное мероприятие</option>
-        <option>Корпоративное мероприятие</option>
-        <option>Банкет / фуршет</option>
-        <option>Другое</option>
-       </select>
+<main id="top">
+  <section class="hero" aria-label="Дом Гринберга">
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="hero-kicker">Ресторанный дом-музей · Самара</div>
+        <h1>ГРИНБЕРГ</h1>
+        <div class="hero-subtitle">РЕСТОРАН</div>
+        <p>Ресторан премиум-класса в историческом центре города. Зал в стиле эпохи Самарского дворянства XIX века.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#booking">Забронировать стол</a>
+          <span class="hero-note">Некрасовская, 53</span>
+        </div>
       </div>
-      <div class="field"><label for="visitDate">Дата *</label><input id="visitDate" type="date" required></div>
-      <div class="field"><label for="visitTime">Время *</label><select id="visitTime" required></select><div class="hint">Интервал — 30 минут</div></div>
-      <div class="field"><label for="guests">Количество гостей *</label><div class="counter"><button type="button" id="minus" aria-label="Уменьшить количество">−</button><output id="guestCount">2</output><button type="button" id="plus" aria-label="Увеличить количество">+</button></div></div>
-      <div class="field"><label for="guestName">Ваше имя *</label><input id="guestName" type="text" autocomplete="name" placeholder="Как к вам обращаться" required></div>
-      <div class="field"><label for="guestPhone">Телефон *</label><input id="guestPhone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
-      <div class="field"><label for="place">Пожелания по месту</label><select id="place"><option value="">Не принципиально</option><option>В основном зале</option><option>В Lounge Bar</option><option>У окна</option><option>Тихая зона</option></select></div>
-      <div class="field full"><label for="comment">Комментарий</label><textarea id="comment" placeholder="Повод встречи, пожелания по размещению или другие детали"></textarea></div>
-     </div>
-     <button class="btn submit" type="submit">Отправить заявку&nbsp; →</button>
-     <p class="notice">Демонстрационная форма: заявка не отправляется в ресторан и не подтверждает наличие свободного столика. После интеграции администратор сможет получать данные заявки.</p>
-     <div class="success" id="success" role="status" aria-live="polite"></div>
-    </form>
-   </div>
-  </div>
- </div>
-</section>
+    </div>
+  </section>
 
-<section class="section" id="experience">
- <div class="wrap">
-  <div class="section-head reveal">
-   <div><p class="kicker">Больше, чем ужин</p><h2>Поводы встретиться</h2></div>
-   <p>На официальной странице Hollywood отдельно упоминаются частные и корпоративные мероприятия, а также ресторан и Lounge Bar.</p>
-  </div>
-  <div class="experience">
-   <article class="reveal experience-card exp-dinner"><span>01 / RESTAURANT</span><h3>Встреча за столиком</h3><p>Ужин, деловая встреча или вечер в компании близких.</p><a href="#booking" aria-label="Перейти к бронированию столика">Забронировать <b>↗</b></a></article>
-   <article class="reveal experience-card exp-private"><span>02 / PRIVATE</span><h3>Частное событие</h3><p>Оставьте пожелания по поводу и формату мероприятия.</p><a href="#booking" data-mode-link="event">Обсудить событие <b>↗</b></a></article>
-   <article class="reveal experience-card exp-business"><span>03 / BUSINESS</span><h3>Корпоративный вечер</h3><p>Заявка на организацию встречи или корпоративного события.</p><a href="#booking" data-mode-link="event">Оставить заявку <b>↗</b></a></article>
-  </div>
- </div>
-</section>
+  <section class="booking-section" id="booking">
+    <div class="wrap">
+      <div class="booking-card">
+        <div class="booking-heading">
+          <div class="eyebrow">Бронирование</div>
+          <h2>Какой вечер вы планируете?</h2>
+          <p>Выберите подходящий формат — мы уточним детали и свяжемся с вами, чтобы обсудить возможность бронирования.</p>
+        </div>
+
+        <div class="type-grid" role="group" aria-label="Формат бронирования">
+          <button class="type-choice" type="button" data-type="table" aria-pressed="true">
+            <span class="type-index">01</span><strong>Столик</strong><small>Ужин, встреча или вечер в клубе</small>
+          </button>
+          <button class="type-choice" type="button" data-type="hall" aria-pressed="false">
+            <span class="type-index">02</span><strong>Банкетный зал</strong><small>День рождения, свадьба, корпоратив</small>
+          </button>
+          <button class="type-choice" type="button" data-type="event" aria-pressed="false">
+            <span class="type-index">03</span><strong>Мероприятие</strong><small>Гастроужин, концерт или событие из афиши</small>
+          </button>
+        </div>
+
+        <form id="bookingForm" novalidate>
+          <div id="dynamicFields" class="dynamic-panel"></div>
+          <div class="form-divider"></div>
+          <h3 class="form-section-title">Как с вами связаться?</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label class="form-label" for="guestName">Ваше имя</label>
+              <input id="guestName" name="name" type="text" placeholder="Как к вам обращаться?" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label class="form-label" for="guestPhone">Телефон</label>
+              <input id="guestPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required>
+            </div>
+            <div class="field">
+              <label class="form-label" for="guestEmail">Электронная почта</label>
+              <input id="guestEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email">
+            </div>
+            <div class="field full">
+              <label class="form-label" for="comment">Пожелания и детали — необязательно</label>
+              <textarea id="comment" name="comment" placeholder="Например: нужна рассадка, музыкальное сопровождение или особый повод"></textarea>
+            </div>
+          </div>
+          <div class="form-bottom">
+            <label class="consent"><input id="privacy" type="checkbox" required><span>Согласен(на) на обработку персональных данных для связи по моей заявке.</span></label>
+            <button type="submit" class="btn btn-gold form-submit">Оставить заявку</button>
+          </div>
+          <p class="status-note">Заявка не подтверждает наличие свободного места — менеджер согласует детали с вами.</p>
+          <div id="successPanel" class="success-panel" aria-live="polite">
+            <h3>Заявка подготовлена</h3>
+            <p>Это демонстрационная форма. Скопируйте текст заявки и отправьте его менеджеру Дома Гринберга в Telegram либо позвоните нам. Для автоматического получения заявок форму нужно подключить к Tilda или CRM.</p>
+            <div class="success-actions">
+              <button type="button" class="btn btn-dark" id="copyRequest">Скопировать заявку</button>
+              <a class="btn btn-light" href="https://t.me/greenbergsamara" target="_blank" rel="noopener">Открыть Telegram</a>
+              <a class="btn btn-light" href="tel:+78462192111">Позвонить</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="spaces">
+    <div class="wrap">
+      <div class="section-heading">
+        <div class="eyebrow">Пространства Дома</div>
+        <h2>Место для вашего события</h2>
+        <p>Камерная встреча, семейный праздник или большое торжество — подберите пространство под настроение и количество гостей.</p>
+      </div>
+      <div class="space-grid">
+        <article class="space-card">
+          <div class="space-image"><img src="https://optim.tildacdn.com/tild3537-3433-4665-b636-353662366538/-/resize/700x400/-/format/webp/IMG_20260727_143740_.png.webp" alt="Интерьер приватного зала в Доме Гринберга" loading="lazy"></div>
+          <div class="space-card-body">
+            <h3>«Аристократ»</h3>
+            <div class="capacity">До 14 гостей · VIP-зал</div>
+            <p>Приватное пространство для камерного праздника, деловой встречи или вечера в своей компании. Есть караоке-система и отдельный вход.</p>
+            <a class="text-link" href="#booking" data-preset="aristokrat">Выбрать зал</a>
+          </div>
+        </article>
+        <article class="space-card">
+          <div class="space-image"><img src="https://optim.tildacdn.com/tild3738-3837-4263-b362-313162613561/-/resize/700x400/-/format/webp/image.png.webp" alt="Банкетный зал Дома Гринберга" loading="lazy"></div>
+          <div class="space-card-body">
+            <h3>«Беатриче»</h3>
+            <div class="capacity">До 70 гостей · III этаж</div>
+            <p>Светлый банкетный зал для свадеб, юбилеев, торжеств и культурных событий. Доступны разные варианты сервировки и текстиля.</p>
+            <a class="text-link" href="#booking" data-preset="beatrice">Выбрать зал</a>
+          </div>
+        </article>
+        <article class="third-card">
+          <div class="third-card-image">
+            <img src="https://static.tildacdn.com/tild6463-6238-4636-a230-363564386633/__8.png" alt="Иллюстрация Дома Гринберга и клуба «Некрасов»" loading="lazy">
+          </div>
+          <div class="third-card-content">
+            <div class="eyebrow">Клуб «Некрасов»</div>
+            <h3>Вечер<br>только для своих</h3>
+            <p>Караоке-клуб, столики и отдельная VIP-комната для закрытой встречи или небольшого праздника.</p>
+            <div class="capacity">VIP-комната · До 8 гостей</div>
+            <a class="text-link" href="#booking" data-preset="nekrasov">Забронировать</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-strip">
+    <div class="wrap info-inner">
+      <div class="info-copy">
+        <div class="eyebrow">Мы на связи</div>
+        <h2>Поможем выбрать формат</h2>
+        <p>Дом Гринберга · г. Самара, ул. Некрасовская, 53</p>
+      </div>
+      <div class="info-contact"><a href="tel:+78462192111">+7 (846) 219-21-11</a><small>Позвонить в Дом Гринберга</small></div>
+    </div>
+  </section>
 </main>
 
-<footer class="footer" id="contacts">
- <div class="wrap footer-inner">
-  <div class="footer-brand">
-   <strong>HOLLYWOOD</strong>
-   <p class="footer-subtitle">Restaurant & Lounge Bar · Тольятти</p>
-   <p>Место для неспешных ужинов, встреч и особенных событий. Будем рады видеть вас в гостях.</p>
-   <a class="footer-site" href="https://igfamily.ru/hollywood/" target="_blank" rel="noopener noreferrer">Официальный сайт <span>↗</span></a>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <a class="footer-brand-lockup" href="#top" aria-label="Дом Гринберга — наверх">
+        <img src="https://static.tildacdn.com/tild3631-6635-4638-b762-623239646430/111.svg" alt="" aria-hidden="true">
+        <span><strong>ГРИНБЕРГ</strong><small>РЕСТОРАННЫЙ ДОМ · САМАРА</small></span>
+      </a>
+      <div class="footer-details">Ресторанный дом-музей<br>Самара, ул. Некрасовская, 53</div>
+      <div class="footer-social"><a href="https://t.me/greenbergsamara" target="_blank" rel="noopener">Telegram</a><a href="https://xn--90adbhn4ate.xn--p1ai/events" target="_blank" rel="noopener">Афиша</a></div>
+    </div>
+    <p class="disclaimer">Демонстрационный макет. Дату, время и площадку подтверждает менеджер Дома Гринберга.</p>
   </div>
-  <div class="footer-contact">
-   <p class="footer-title">Контакты</p>
-   <address>Россия, Тольятти,<br>ул. Юбилейная, 40,<br>гостиница «Вега», 1 этаж</address>
-   <a class="footer-phone" href="tel:+78482735035">8 (8482) 73-50-35</a>
-   <p class="footer-hours">Ежедневно · 07:00—01:00</p>
-  </div>
-  <div class="footer-socials">
-   <p class="footer-title">Мы в социальных сетях</p>
-   <a class="footer-social" href="https://vk.com/hollywood_tlt" target="_blank" rel="noopener noreferrer">ВКонтакте <span>↗</span></a>
-   <a class="footer-social" href="https://www.instagram.com/hollywood_tlt/" target="_blank" rel="noopener noreferrer">Instagram · @hollywood_tlt <span>↗</span></a>
-   <p class="footer-note">Новости ресторана, специальные предложения и поводы встретиться.</p>
-  </div>
- </div>
- <div class="wrap footer-bottom"><span>© 2026 Hollywood · Restaurant & Lounge Bar</span><span>Тольятти · гостиница «Вега»</span></div>
 </footer>
 
-<nav class="mobile-dock" aria-label="Быстрые действия">
-  <button class="dock-item" id="bottomMenu" type="button" aria-label="Открыть меню сайта">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    <span>Меню</span>
-  </button>
-  <a class="dock-item dock-book" href="#booking">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/></svg>
-    <span>Забронировать</span>
-  </a>
-  <a class="dock-item" href="tel:+78482735035">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8 9.5 3c.7-.2 1.4.1 1.7.8l1.2 2.8c.2.6.1 1.2-.4 1.6l-1.6 1.3a14.6 14.6 0 0 0 4.1 4.1l1.3-1.6c.4-.5 1-.6 1.6-.4l2.8 1.2c.7.3 1 1 .8 1.7l-.8 2.3c-.3.8-1 1.3-1.9 1.3C10 18.1 5.9 14 5.9 5.7c0-.9.5-1.6 1.3-1.9Z"/></svg>
-    <span>Позвонить</span>
-  </a>
-</nav>
+<div class="mobile-bottom"><a href="#booking">Забронировать</a><a href="tel:+78462192111">Позвонить</a></div>
+
+<div class="modal-backdrop" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" id="closeModal" aria-label="Закрыть">×</button>
+    <h2 id="modalTitle">Ваша заявка</h2>
+    <p>Проверьте детали. Вы можете скопировать заявку и передать её менеджеру.</p>
+    <div class="request-text" id="requestText"></div>
+    <div class="success-actions" style="margin-top:15px">
+      <button type="button" class="btn btn-dark" id="copyModalRequest">Скопировать</button>
+      <a class="btn btn-light" href="https://t.me/greenbergsamara" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </div>
+</div>
 
 <script>
-(()=>{
- const form=document.getElementById('bookingForm'), date=document.getElementById('visitDate'), time=document.getElementById('visitTime');
- const count=document.getElementById('guestCount'), typeWrap=document.getElementById('eventTypeWrap');
- const eventType=document.getElementById('eventType'), success=document.getElementById('success');
- let guests=2, mode='table';
- const today=new Date(); date.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
- function fillTimes(){
-  const previous=time.value; time.innerHTML='<option value="">Выберите время</option>';
-  for(let m=7*60;m<=24*60+30;m+=30){
-   const h=Math.floor(m/60)%24, min=m%60, value=String(h).padStart(2,'0')+':'+String(min).padStart(2,'0');
-   const opt=document.createElement('option');opt.value=value;opt.textContent=value;time.appendChild(opt);
-  }
-  if(previous)time.value=previous;
- }
- fillTimes();
- document.getElementById('minus').addEventListener('click',()=>{guests=Math.max(1,guests-1);count.textContent=guests});
- document.getElementById('plus').addEventListener('click',()=>{guests=Math.min(60,guests+1);count.textContent=guests});
- document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{
-  mode=btn.dataset.mode;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));
-  typeWrap.hidden=mode!=='event';eventType.required=mode==='event';
-  success.classList.remove('show');
- }));
- form.addEventListener('submit',e=>{
-  e.preventDefault();
-  if(!form.reportValidity())return;
-  const summary=mode==='table'?'Бронирование столика':'Заявка на мероприятие: '+eventType.value;
-  success.textContent=summary+' · '+date.value+' · '+time.value+' · '+guests+' гостей. Спасибо, '+document.getElementById('guestName').value+'! Это демонстрация — данные пока не отправлены в ресторан.';
-  success.classList.add('show');success.scrollIntoView({behavior:'smooth',block:'nearest'});
- });
+(() => {
+  const form = document.getElementById('bookingForm');
+  const dynamicFields = document.getElementById('dynamicFields');
+  const typeButtons = [...document.querySelectorAll('[data-type]')];
+  const successPanel = document.getElementById('successPanel');
+  const modal = document.getElementById('requestModal');
+  const requestText = document.getElementById('requestText');
+  let currentType = 'table';
+  let latestRequest = '';
 
- const header=document.getElementById('siteHeader');
- const burger=document.getElementById('burgerButton');
- const mainNav=document.getElementById('mainNav');
- const bottomMenu=document.getElementById('bottomMenu');
- if(bottomMenu && burger) bottomMenu.addEventListener('click',()=>burger.click());
- if(header && burger && mainNav){
-  burger.addEventListener('click',()=>{
-   const opened=header.classList.toggle('open');
-   burger.setAttribute('aria-expanded',String(opened));
-   burger.setAttribute('aria-label',opened?'Закрыть меню':'Открыть меню');
-  });
-  mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-   header.classList.remove('open');
-   burger.setAttribute('aria-expanded','false');
-   burger.setAttribute('aria-label','Открыть меню');
+  const commonDate = () => {
+    const d = new Date();
+    const offset = d.getTimezoneOffset();
+    return new Date(d.getTime() - offset * 60000).toISOString().slice(0,10);
+  };
+
+  const renderFields = (type, preset = '') => {
+    currentType = type;
+    typeButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.type === type)));
+    successPanel.classList.remove('show');
+
+    if (type === 'table') {
+      dynamicFields.innerHTML = `
+        <h3 class="form-section-title">Где забронировать столик?</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label class="form-label" for="tablePlace">Пространство</label>
+            <select id="tablePlace" name="place" required>
+              <option value="Ресторан «Гринберг»">Ресторан «Гринберг»</option>
+              <option value="Гастро-гриль-бар">Гастро-гриль-бар</option>
+              <option value="Клуб «Некрасов»">Клуб «Некрасов»</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="form-label" for="bookingDate">Дата</label>
+            <input id="bookingDate" name="date" type="date" min="${commonDate()}" required>
+          </div>
+          <div class="field">
+            <label class="form-label" for="bookingTime">Время</label>
+            <input id="bookingTime" name="time" type="time" required>
+          </div>
+          <div class="field">
+            <label class="form-label" for="guestCount">Количество гостей</label>
+            <input id="guestCount" name="guests" type="number" min="1" max="200" value="2" required>
+          </div>
+          <div class="field full" id="tableNumberField">
+            <div class="table-map-card">
+              <div class="table-map-heading">
+                <div>
+                  <span class="eyebrow">Схема зала</span>
+                  <h4>Выберите столик</h4>
+                </div>
+                <span class="table-selected" id="selectedTableLabel">Стол не выбран</span>
+              </div>
+              <p class="table-map-intro">Нажмите на номер прямо на плане или выберите его из списка ниже.</p>
+              <div class="table-plan" id="tablePlan" aria-label="Интерактивная схема столов ресторана">
+                <div class="table-plan-content">
+                  <img src="https://optim.tildacdn.com/tild6130-3131-4462-b737-666366303766/-/resize/992x/-/format/webp/__.jpg.webp" alt="План зала ресторана Гринберг сверху с расположением столов" loading="eager" decoding="async">
+                  ${[
+                    /* Центры столов на исходном изображении 992 × 600; позиции заданы в его координатах. */
+                    [201,36.8,52.7],[202,65.5,52.2],[203,82.4,45.5],[204,82.3,62.8],
+                    [205,28.2,86.2],[206,47.0,86.2],[207,66.0,86.2],[208,84.8,86.2],
+                    [209,61.5,14.8],[210,68.6,14.8],[211,75.8,14.8],[212,83.0,14.8],[213,90.2,14.8]
+                  ].map(([n,x,y]) => `<button type="button" class="seat-pin" data-seat="${n}" style="left:${x}%;top:${y}%" aria-label="Выбрать стол ${n}" aria-pressed="false"><span class="seat-pin-label">${n}</span></button>`).join('')}
+                </div>
+              </div>
+              <div class="table-map-footer">
+                <label class="table-select-label" for="tableNumber">Номер стола</label>
+                <select id="tableNumber" name="tableNumber">
+                  <option value="">Не выбирать конкретный стол</option>
+                  ${[201,202,203,204,205,206,207,208,209,210,211,212,213].map(n => `<option value="${n}">Стол №${n}</option>`).join('')}
+                </select>
+              </div>
+              <p class="hint">Схема и номера столов показаны для выбора предпочтительного места. Доступность подтвердит менеджер.</p>
+            </div>
+          </div>
+        </div>`;
+      const place = document.getElementById('tablePlace');
+      const tableField = document.getElementById('tableNumberField');
+      const tableSelect = document.getElementById('tableNumber');
+      const selectedLabel = document.getElementById('selectedTableLabel');
+      const seatPins = [...dynamicFields.querySelectorAll('.seat-pin')];
+      const applySelectedSeat = value => {
+        tableSelect.value = value || '';
+        selectedLabel.textContent = value ? `Выбран стол №${value}` : 'Стол не выбран';
+        seatPins.forEach(pin => pin.setAttribute('aria-pressed', String(pin.dataset.seat === value)));
+      };
+      seatPins.forEach(pin => pin.addEventListener('click', () => applySelectedSeat(pin.dataset.seat)));
+      tableSelect.addEventListener('change', () => applySelectedSeat(tableSelect.value));
+      const updateTableOption = () => {
+        const showMap = place.value === 'Ресторан «Гринберг»';
+        tableField.style.display = showMap ? '' : 'none';
+        if (!showMap) applySelectedSeat('');
+      };
+      place.addEventListener('change', updateTableOption);
+      updateTableOption();
+    } else if (type === 'hall') {
+      dynamicFields.innerHTML = `
+        <h3 class="form-section-title">Какое пространство подойдёт?</h3>
+        <div class="form-grid">
+          <div class="field full">
+            <label class="form-label" for="hallName">Зал</label>
+            <select id="hallName" name="hall" required>
+              <option value="Банкетный зал «Беатриче» · до 70 гостей" data-capacity="70" ${preset === 'beatrice' ? 'selected' : ''}>«Беатриче» — до 70 гостей, III этаж</option>
+              <option value="VIP-зал «Аристократ» · до 14 гостей" data-capacity="14" ${preset === 'aristokrat' ? 'selected' : ''}>«Аристократ» — до 14 гостей</option>
+              <option value="VIP-комната клуба «Некрасов» · до 8 гостей" data-capacity="8" ${preset === 'nekrasov' ? 'selected' : ''}>VIP-комната «Некрасов» — до 8 гостей</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="form-label" for="bookingDate">Дата мероприятия</label>
+            <input id="bookingDate" name="date" type="date" min="${commonDate()}" required>
+          </div>
+          <div class="field">
+            <label class="form-label" for="bookingTime">Время начала</label>
+            <input id="bookingTime" name="time" type="time" required>
+          </div>
+          <div class="field">
+            <label class="form-label" for="guestCount">Количество гостей</label>
+            <input id="guestCount" name="guests" type="number" min="1" max="200" value="20" required>
+          </div>
+          <div class="field">
+            <label class="form-label" for="eventOccasion">Повод</label>
+            <select id="eventOccasion" name="occasion" required>
+              <option value="День рождения">День рождения</option>
+              <option value="Свадьба / юбилей">Свадьба / юбилей</option>
+              <option value="Корпоратив">Корпоратив</option>
+              <option value="Конференция / презентация">Конференция / презентация</option>
+              <option value="Другое событие">Другое событие</option>
+            </select>
+          </div>
+        </div>
+        <div id="capacityMessage" class="capacity-note">Выберите зал и укажите предполагаемое количество гостей. Менеджер подтвердит доступность площадки.</div>`;
+      const hall = document.getElementById('hallName');
+      const guests = document.getElementById('guestCount');
+      const message = document.getElementById('capacityMessage');
+      const updateCapacity = () => {
+        const cap = Number(hall.selectedOptions[0].dataset.capacity);
+        message.textContent = Number(guests.value) > cap
+          ? `В выбранном пространстве до ${cap} гостей. Для большей компании оставьте запрос — команда Дома Гринберга предложит подходящий формат.`
+          : `Вместимость выбранного пространства — до ${cap} гостей. Окончательную возможность бронирования подтвердит менеджер.`;
+      };
+      hall.addEventListener('change', updateCapacity);
+      guests.addEventListener('input', updateCapacity);
+      updateCapacity();
+    } else {
+      dynamicFields.innerHTML = `
+        <h3 class="form-section-title">Расскажите о мероприятии</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label class="form-label" for="eventFormat">Формат</label>
+            <select id="eventFormat" name="eventFormat" required>
+              <option value="Гастрономический ужин">Гастрономический ужин</option>
+              <option value="Музыкальный вечер / концерт">Музыкальный вечер / концерт</option>
+              <option value="Театральное событие / читка">Театральное событие / читка</option>
+              <option value="Конференция / презентация">Конференция / презентация</option>
+              <option value="Другое мероприятие">Другое мероприятие</option>
+            </select>
+          </div>
+          <div class="field event-title-field">
+            <label class="form-label" for="eventTitle">Название события</label>
+            <input id="eventTitle" name="eventTitle" type="text" placeholder="Например, «Вечер джаза»">
+          </div>
+          <div class="field">
+            <label class="form-label" for="bookingDate">Желаемая дата</label>
+            <input id="bookingDate" name="date" type="date" min="${commonDate()}" required>
+          </div>
+          <div class="field">
+            <label class="form-label" for="bookingTime">Время</label>
+            <input id="bookingTime" name="time" type="time">
+          </div>
+          <div class="field">
+            <label class="form-label" for="guestCount">Количество гостей</label>
+            <input id="guestCount" name="guests" type="number" min="1" max="200" value="2" required>
+          </div>
+        </div>
+        <p class="hint">Можно оставить заявку на событие из афиши или описать желаемый формат — менеджер уточнит детали.</p>`;
+    }
+  };
+
+  typeButtons.forEach(btn => btn.addEventListener('click', () => renderFields(btn.dataset.type)));
+  renderFields('table');
+
+  document.querySelectorAll('[data-preset]').forEach(link => link.addEventListener('click', () => {
+    const preset = link.dataset.preset;
+    renderFields('hall', preset);
+    typeButtons.find(btn => btn.dataset.type === 'hall').scrollIntoView({block:'nearest',behavior:'smooth'});
   }));
-  document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'){
-    header.classList.remove('open');
-    burger.setAttribute('aria-expanded','false');
-    burger.setAttribute('aria-label','Открыть меню');
-   }
+
+  const readableDate = value => {
+    if (!value) return 'не указана';
+    const parts = value.split('-');
+    return `${parts[2]}.${parts[1]}.${parts[0]}`;
+  };
+
+  const buildRequest = () => {
+    const data = new FormData(form);
+    const typeLabel = currentType === 'table' ? 'Бронирование столика' : currentType === 'hall' ? 'Бронирование зала' : 'Заявка на мероприятие';
+    const lines = [
+      `Заявка в Дом Гринберга`,
+      `Формат: ${typeLabel}`
+    ];
+    for (const [key,label] of [['place','Пространство'],['tableNumber','Номер стола'],['hall','Зал'],['eventFormat','Формат события'],['eventTitle','Название события'],['occasion','Повод'],['date','Дата'],['time','Время'],['guests','Количество гостей'],['name','Имя'],['phone','Телефон'],['email','Электронная почта'],['comment','Пожелания']]) {
+      const value = data.get(key);
+      if (value && value !== 'Не выбран') lines.push(`${label}: ${key === 'date' ? readableDate(value) : value}`);
+    }
+    return lines.join('\n');
+  };
+
+  const openRequestModal = () => {
+    requestText.textContent = latestRequest;
+    modal.classList.add('open');
+  };
+  const copyText = async () => {
+    try {
+      await navigator.clipboard.writeText(latestRequest);
+      return true;
+    } catch (e) {
+      const temp = document.createElement('textarea');
+      temp.value = latestRequest;
+      document.body.appendChild(temp);
+      temp.select();
+      const ok = document.execCommand('copy');
+      temp.remove();
+      return ok;
+    }
+  };
+  const copyButtons = [document.getElementById('copyRequest'), document.getElementById('copyModalRequest')];
+  copyButtons.forEach(btn => btn.addEventListener('click', async () => {
+    const ok = await copyText();
+    btn.textContent = ok ? 'Скопировано' : 'Не удалось скопировать';
+    setTimeout(() => btn.textContent = btn.id === 'copyRequest' ? 'Скопировать заявку' : 'Скопировать', 1800);
+  }));
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const required = [...form.querySelectorAll('[required]')];
+    let invalid = null;
+    for (const field of required) {
+      const valid = field.type === 'checkbox' ? field.checked : field.checkValidity() && field.value.trim() !== '';
+      field.setAttribute('aria-invalid', String(!valid));
+      if (!valid && !invalid) invalid = field;
+    }
+    if (invalid) {
+      invalid.focus();
+      invalid.reportValidity?.();
+      return;
+    }
+    const emailField = document.getElementById('guestEmail');
+    emailField.setCustomValidity('');
+    if (emailField.value.trim()) {
+      emailField.value = emailField.value.trim();
+      if (!emailField.checkValidity()) {
+        emailField.setCustomValidity('Введите корректный адрес электронной почты');
+        emailField.reportValidity();
+        emailField.focus();
+        return;
+      }
+    }
+    const phone = document.getElementById('guestPhone').value.replace(/[^\d+]/g,'');
+    if (phone.replace(/\D/g,'').length < 10) {
+      document.getElementById('guestPhone').setCustomValidity('Укажите корректный номер телефона');
+      document.getElementById('guestPhone').reportValidity();
+      document.getElementById('guestPhone').focus();
+      return;
+    }
+    document.getElementById('guestPhone').setCustomValidity('');
+    latestRequest = buildRequest();
+    successPanel.classList.add('show');
+    openRequestModal();
   });
- }
 
-
- const stickyHeader=document.getElementById('siteHeader');
- const updateHeader=()=>{if(stickyHeader)stickyHeader.classList.toggle('scrolled',window.scrollY>24)};
- updateHeader();window.addEventListener('scroll',updateHeader,{passive:true});
- document.querySelectorAll('[data-mode-link="event"]').forEach(link=>link.addEventListener('click',()=>{
-  const eventButton=document.querySelector('.mode[data-mode="event"]');
-  if(eventButton)eventButton.click();
- }));
-
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
- document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+  document.getElementById('guestPhone').addEventListener('input', e => e.target.setCustomValidity(''));
+  document.getElementById('guestEmail').addEventListener('input', e => e.target.setCustomValidity(''));
 })();
 </script>
 </body>
