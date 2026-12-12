@@ -905,6 +905,75 @@ body{color:#000000}
   .mobile-bottom a{font-size:7px;letter-spacing:.035em;}
 }
 
+
+
+/* Definitive mobile dock: fixed to the viewport edge, like the sticky header. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  :root {
+    --mobile-dock-height: 64px;
+  }
+  html {
+    scroll-padding-bottom: calc(var(--mobile-dock-height) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+  body {
+    min-height: 100%;
+  }
+  body > .mobile-bottom {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    position: fixed !important;
+    inset-inline: 0 !important;
+    inset-block-end: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    height: calc(var(--mobile-dock-height) + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: calc(var(--mobile-dock-height) + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8px max(9px, env(safe-area-inset-left, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(9px, env(safe-area-inset-right, 0px)) !important;
+    box-sizing: border-box !important;
+    background: #37302A !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(255,255,255,.22) !important;
+    box-shadow: 0 -8px 24px rgba(20,16,13,.18) !important;
+    z-index: 2147483000 !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+    will-change: auto !important;
+  }
+  body > .mobile-bottom a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 4px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    line-height: 1.15;
+    font-size: clamp(7px, 2.1vw, 9px);
+  }
+  /* Keep the last footer content scrollable above the fixed dock. */
+  .site-footer {
+    padding-bottom: calc(28px + var(--mobile-dock-height) + env(safe-area-inset-bottom, 0px)) !important;
+    margin-bottom: 0 !important;
+  }
+}
+@media (max-width: 380px) {
+  body > .mobile-bottom {
+    column-gap: 4px;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  body > .mobile-bottom a {
+    padding-inline: 2px;
+    letter-spacing: .02em;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -939,7 +1008,7 @@ body{color:#000000}
       <h1>Встречаемся<br><strong>у «Землян».</strong></h1>
       <p class="hero-copy">Забронируйте столик на удобное время. Оставьте контакты и детали визита — команда бистро свяжется с вами для подтверждения.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#booking">Оставить заявку <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary" href="#booking">Оставить заявку</a>
         <a class="btn btn-secondary" href="https://zemlyane.rest/menu-photo" target="_blank" rel="noopener">Посмотреть меню</a>
       </div>
       <div class="hero-note">Вилоновская, 24 · Самара</div>
